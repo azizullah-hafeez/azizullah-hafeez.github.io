@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build every public page from shared includes, including multilingual SEO metadata."""
 from pathlib import Path
-import re, hashlib, json, subprocess
+import re, hashlib, json, subprocess, sys
 ROOT=Path(__file__).resolve().parents[1]
 BASE='https://azizullah-hafeez.github.io'
 LANGS=('en','fa','ps','ar')
@@ -188,6 +188,7 @@ def decorate(text,filename,lang=None):
   text=text.replace('</head>','<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n</head>',1)
  return text
 
+subprocess.check_call([sys.executable,str(ROOT/'scripts/render_opportunity_article.py')],cwd=ROOT)
 sources=sorted((ROOT/'templates/pages').glob('*.html'))
 managed_posts=[]
 for source in sources:

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 580" role="img" aria-labelledby="title desc">
+  <title id="title">A small idea becoming a path of opportunity</title>
+  <desc id="desc">A bright seed grows beside six ascending steps toward an open golden doorway.</desc>
+  <defs>
+    <linearGradient id="sky" x2="1" y2="1"><stop stop-color="#09223a"/><stop offset="1" stop-color="#123a49"/></linearGradient>
+    <linearGradient id="sun" x2="0" y2="1"><stop stop-color="#ffe6a0"/><stop offset="1" stop-color="#ca9b46"/></linearGradient>
+    <linearGradient id="step" x2="0" y2="1"><stop stop-color="#426c74"/><stop offset="1" stop-color="#1c4552"/></linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="20"/></filter>
+  </defs>
+  <rect width="1200" height="580" rx="20" fill="url(#sky)"/>
+  <circle cx="965" cy="161" r="116" fill="#f4bf66" opacity=".17" filter="url(#glow)"/>
+  <circle cx="965" cy="161" r="60" fill="url(#sun)"/>
+  <path d="M0 510 Q270 430 520 500 T1200 453 V580 H0Z" fill="#081c2c"/>
+  <path d="M30 444 Q285 370 544 412 T1200 364" fill="none" stroke="#6f9b9e" stroke-width="2" opacity=".35"/>
+  <g fill="url(#step)" stroke="#78a8a1" stroke-opacity=".38">
+    <path d="M218 468h130v65H218z"/><path d="M348 428h130v105H348z"/><path d="M478 387h130v146H478z"/>
+    <path d="M608 344h130v189H608z"/><path d="M738 299h130v234H738z"/><path d="M868 252h130v281H868z"/>
+  </g>
+  <g fill="none" stroke="#dcb86d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M137 495c13-35 4-73-5-104"/><path d="M132 422c-39-13-44-42-21-55 19-8 33 15 21 55z" fill="#317a71" stroke="#6cb7a1"/>
+    <path d="M136 397c30-26 24-55 1-61-22 1-23 29-1 61z" fill="#418d7c" stroke="#6cb7a1"/>
+    <path d="M136 464c-18-20-41-24-53-10"/>
+    <path d="M137 462c17-20 39-22 52-8"/>
+  </g>
+  <circle cx="135" cy="506" r="6" fill="#e0b76a"/>
+  <path d="M215 535H1025" stroke="#b78e51" stroke-width="3" opacity=".65"/>
+  <path d="M997 252V87h141v165" fill="none" stroke="#e4bc73" stroke-width="10"/>
+  <path d="M1011 252V103h112v149" fill="#f6d189" opacity=".16"/>
+  <path d="M1033 244V128h69v116" fill="#ffe4a2" opacity=".36"/>
+  <path d="M118 105c110-49 249-31 334 36" fill="none" stroke="#9db8ad" stroke-width="2" opacity=".3"/>
+  <path d="M108 146h203M108 174h153M108 202h121" stroke="#9db8ad" stroke-width="7" stroke-linecap="round" opacity=".31"/>
+  <g fill="#ebc87b"><circle cx="394" cy="105" r="4"/><circle cx="468" cy="69" r="3"/><circle cx="712" cy="139" r="3"/></g>
+</svg>

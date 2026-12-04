@@ -69,4 +69,13 @@ assert advice_article.count('class="hazm-quote"')==4
 assert advice_article.count('https://dorar.net/files/alakhlaq.pdf')==5
 assert advice_article.count('target="_blank" rel="noopener noreferrer"')==8
 assert 'article-etiquette-of-advice-in-islam.html' in (root/'sitemap.xml').read_text()
+
+opportunity=(root/'article-make-your-own-opportunity.html').read_text()
+assert opportunity.count('class="opportunity-plan"')==4
+assert opportunity.count('class="opportunity-hero"')==4
+assert opportunity.count('https://www.facebook.com/share/p/1dhXvXhHKh/')==9
+assert opportunity.count('ترجمۀ فارسی: عزیزالله حفیظ')==1
+assert opportunity.count('ابدأ صغيرًا، وتعلّم بجدية، ولا تخاطر بما لا تستطيع تحمّل خسارته.')==1
+assert 'article-make-your-own-opportunity.html' in (root/'sitemap.xml').read_text()
+assert (root/'posts.js').read_text().count('"id":"make-your-own-opportunity"')==1
 print('Validated',count,'pages.')

@@ -1,0 +1,34 @@
+.opportunity-article{--teal:#146f72;--mint:#e5f1ee}
+.opportunity-article h1{margin-bottom:1.2rem;font-size:clamp(2.1rem,5.2vw,4.1rem);line-height:1.22}
+.article-credit{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem 1.15rem;margin:0 0 2.4rem;padding:1rem 1.15rem;background:#fff;border-inline-start:4px solid var(--gold);color:#3d5660;font-size:.88rem;font-weight:700}
+.article-credit a{color:#835f19;text-underline-offset:3px}
+.opportunity-hero{margin:0 0 2.8rem;overflow:hidden;border-radius:12px;box-shadow:0 17px 38px rgba(8,23,36,.14)}
+.opportunity-hero img{display:block;width:100%;height:auto}
+.opportunity-paragraph{font-size:1.04rem;line-height:2.02}
+.opportunity-article .section-title{margin:3.5rem 0 1.4rem;padding:0 0 .85rem;border-bottom:2px solid #d9c9a8;font-size:clamp(1.5rem,3vw,2rem);line-height:1.55}
+.opportunity-article .section-title:before{content:"";display:block;width:3rem;height:5px;margin:0 0 .85rem;background:var(--gold);border-radius:8px}
+.opportunity-article .subheading{margin:2.1rem 0 .7rem;padding:.75rem 1rem;background:var(--mint);border-inline-start:4px solid var(--teal);border-radius:0 8px 8px 0;color:#123b45;font-size:1.12rem;line-height:1.7}
+.opportunity-article .subheading.section-2{background:#fff3de;border-color:var(--gold)}
+.opportunity-article .subheading.section-3{background:#f8f3e9;border-color:var(--gold);margin-top:1rem}
+.opportunity-list{padding-inline-start:1.55rem;margin:1rem 0 2rem}
+.opportunity-list li{padding:.55rem .55rem .55rem .15rem;margin-bottom:.42rem;line-height:1.95}
+.opportunity-list li::marker{color:var(--teal);font-weight:800}
+.opportunity-list.section-4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem;padding:0;list-style:none;counter-reset:mistake}
+.opportunity-list.section-4 li{counter-increment:mistake;position:relative;min-width:0;margin:0;padding:1rem 1rem 1rem 3rem;background:#fff;border:1px solid #e4dac9;border-radius:8px;font-size:.92rem;line-height:1.7}
+.opportunity-list.section-4 li:before{content:counter(mistake,decimal-leading-zero);position:absolute;inset-inline-start:1rem;top:1rem;color:#af7e27;font:800 1.15rem/1.5 Georgia,serif}
+.opportunity-plan{margin:1.2rem 0 1.8rem;padding:1.4rem;background:#0d2738;border-radius:12px;color:#fff}
+.opportunity-plan figcaption{display:flex;flex-direction:column;gap:.18rem;margin-bottom:1.4rem}
+.opportunity-plan figcaption strong{font-size:1.18rem}
+.opportunity-plan figcaption span{color:#bdd2d6;font-size:.82rem}
+.plan-track{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.5rem}
+.plan-track span{display:grid;place-items:center;min-height:3.4rem;border:1px solid #75989a;border-radius:8px;background:#1e4952;color:#ffe0a0;font:700 clamp(.75rem,2vw,1rem)/1.1 Georgia,serif;direction:ltr}
+.plan-steps{list-style:none;counter-reset:step;padding:0;display:grid;gap:.7rem}
+.plan-steps li{counter-increment:step;position:relative;background:#fff;border:1px solid #e4dac9;border-inline-start:4px solid var(--gold);border-radius:7px;padding:.95rem 1rem .95rem 3.4rem;line-height:1.8}
+.plan-steps li:before{content:counter(step,decimal-leading-zero);position:absolute;inset-inline-start:.9rem;top:.88rem;color:#af7e27;font:800 1.3rem/1.2 Georgia,serif}
+.opportunity-quote{margin:2.4rem 0;padding:1.45rem 1.65rem;background:#fff4d9;border-inline-start:6px solid var(--gold);font-size:clamp(1.15rem,2.5vw,1.5rem);font-weight:800;line-height:1.75;box-shadow:0 12px 30px rgba(8,23,36,.06)}
+.signature{text-align:end;color:#5d6f75;font-size:.87rem;font-weight:700;margin-top:2.5rem}
+.opportunity-article .source{margin-top:2.6rem}
+[dir=rtl] .opportunity-article .subheading{border-radius:8px 0 0 8px}
+[dir=rtl] .opportunity-article .opportunity-list.section-4 li,[dir=rtl] .opportunity-article .plan-steps li{padding:1rem 3rem 1rem 1rem}
+@media(max-width:680px){.opportunity-list.section-4{grid-template-columns:1fr}.plan-track{gap:.2rem}.plan-track span{font-size:.65rem;min-height:2.7rem}.opportunity-article h1{font-size:2.1rem}.article-credit{display:grid}.opportunity-article .section-title{margin-top:2.7rem}}
+@media(prefers-reduced-motion:no-preference){.opportunity-hero img{animation:opportunity-appear .75s ease-out both}@keyframes opportunity-appear{from{opacity:.4;transform:scale(1.025)}to{opacity:1;transform:scale(1)}}}
