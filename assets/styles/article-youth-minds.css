@@ -1,0 +1,27 @@
+.youth-article{--sea:#246d70;--pale:#e5f0ec}
+.youth-article h1{font-size:clamp(2.25rem,5.5vw,4.4rem);line-height:1.2;margin-bottom:1.2rem}
+.youth-credit{display:flex;flex-wrap:wrap;gap:.45rem 1.3rem;padding:1rem 1.2rem;margin:0 0 2.3rem;background:#fff;border-inline-start:4px solid var(--gold);color:#425963;font-size:.87rem;font-weight:700}
+.youth-credit a{color:#7e5e1c;text-underline-offset:3px}
+.youth-hero{margin:0 0 2.6rem;border-radius:12px;overflow:hidden;box-shadow:0 20px 40px rgba(8,23,36,.13)}
+.youth-hero img{display:block;width:100%;height:auto}
+.youth-lead{font-size:1.08rem;line-height:2.05;color:#203845}
+.youth-lead:first-of-type:first-letter{color:#9a711f}
+.youth-map{margin:2.7rem 0 3rem;padding:1.3rem;background:#0d2839;border-radius:11px;color:#fff}
+.youth-map-title{font-size:.92rem;font-weight:800;letter-spacing:.01em;margin:0 0 1rem;color:#f4d48f}
+.youth-map-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.55rem}
+.youth-map-grid a{display:flex;flex-direction:column;gap:.7rem;justify-content:space-between;min-height:8.2rem;padding:.9rem;background:#1c4550;border:1px solid #658989;border-radius:8px;color:#fff;text-decoration:none;font-size:.78rem;font-weight:700;line-height:1.55;transition:transform .2s ease,background .2s ease}
+.youth-map-grid a:hover,.youth-map-grid a:focus-visible{transform:translateY(-3px);background:#27636a}
+.youth-map-grid span{font:800 1.2rem Georgia,serif;color:#e2bd72}
+.youth-heading{display:flex;align-items:baseline;gap:.8rem;margin:3.2rem 0 1.25rem;padding:0 0 .85rem;border-bottom:2px solid #d8c9a9;font-size:clamp(1.45rem,3.4vw,2rem)!important;line-height:1.5}
+.youth-heading span{color:#b78733;font:800 1.05rem Georgia,serif;direction:ltr}
+.youth-paragraph{font-size:1.04rem;line-height:2.05}
+.youth-insight,.youth-quote,.youth-closing{padding:1.2rem 1.5rem;border-inline-start:5px solid var(--gold);background:#fff;border-radius:0 8px 8px 0;font-weight:700;line-height:1.9;box-shadow:0 8px 24px rgba(8,23,36,.05)}
+.youth-insight{background:var(--pale);border-color:var(--sea)}
+.youth-quote{background:#fff1d3;font-size:1.12rem}
+.youth-closing{margin-top:2.4rem;background:#113343;color:#fff;border-color:#e0b96b;font-size:1.1rem}
+.youth-signature{text-align:end;margin-top:2rem;color:#586c75;font-size:.88rem;font-weight:700}
+.youth-article .source{margin-top:2.4rem}
+[dir=rtl] .youth-insight,[dir=rtl] .youth-quote,[dir=rtl] .youth-closing{border-radius:8px 0 0 8px}
+@media(max-width:760px){.youth-map-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.youth-map-grid a{min-height:6.4rem}.youth-credit{display:grid}.youth-heading{margin-top:2.65rem}}
+@media(max-width:420px){.youth-map-grid{grid-template-columns:1fr}.youth-map-grid a{min-height:0;flex-direction:row;align-items:center}.youth-article h1{font-size:2.15rem}}
+@media(prefers-reduced-motion:no-preference){.youth-hero img{animation:youth-arrive .7s ease-out both}@keyframes youth-arrive{from{opacity:.45;transform:scale(1.02)}to{opacity:1;transform:scale(1)}}}

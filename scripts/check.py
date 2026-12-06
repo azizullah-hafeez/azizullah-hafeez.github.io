@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 from pathlib import Path
 from html.parser import HTMLParser
+from html import unescape
 import re
 root=Path(__file__).resolve().parents[1]
 class Tags(HTMLParser):
@@ -78,4 +79,21 @@ assert opportunity.count('ترجمۀ فارسی: عزیزالله حفیظ')==1
 assert opportunity.count('ابدأ صغيرًا، وتعلّم بجدية، ولا تخاطر بما لا تستطيع تحمّل خسارته.')==1
 assert 'article-make-your-own-opportunity.html' in (root/'sitemap.xml').read_text()
 assert (root/'posts.js').read_text().count('"id":"make-your-own-opportunity"')==1
+
+youth=(root/'article-how-young-people-think.html').read_text()
+assert youth.count('class="youth-map"')==4
+assert youth.count('class="youth-hero"')==4
+assert youth.count('class="youth-heading"')==24
+assert youth.count('https://www.facebook.com/share/p/1Ceg67PpdZ/')==9
+assert youth.count('ترجمۀ فارسی: عزیزالله حفیظ')==1
+assert 'إن العقول الشابة ليست مشكلة ينبغي أن نتخلص منها' in youth
+assert 'article-how-young-people-think.html' in (root/'sitemap.xml').read_text()
+assert (root/'posts.js').read_text().count('"id":"how-young-people-think"')==1
+for language in ('fa','en','ps','ar'):
+ source=(root/'content/how-young-people-think'/('ar.txt' if language=='ar' else language+'.md')).read_text(encoding='utf-8-sig')
+ expected=[part.strip().removeprefix('## ') for part in source.split('\n\n') if part.strip()]
+ panel=re.search(r'<article class="panel youth-article" data-panel="'+language+r'".*?</article>',youth,re.S).group()
+ pairs=re.findall(r'<p class="youth-[^"]+">([^<]*)</p>|<h2[^>]*class="youth-heading"[^>]*><span[^>]*>\d+</span>([^<]*)</h2>',panel)
+ actual=[unescape(first or second) for first,second in pairs]
+ assert actual==expected,(language,'source text changed')
 print('Validated',count,'pages.')

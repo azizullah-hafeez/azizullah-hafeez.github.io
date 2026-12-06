@@ -189,6 +189,7 @@ def decorate(text,filename,lang=None):
  return text
 
 subprocess.check_call([sys.executable,str(ROOT/'scripts/render_opportunity_article.py')],cwd=ROOT)
+subprocess.check_call([sys.executable,str(ROOT/'scripts/render_youth_minds_article.py')],cwd=ROOT)
 sources=sorted((ROOT/'templates/pages').glob('*.html'))
 managed_posts=[]
 for source in sources:

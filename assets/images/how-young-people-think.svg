@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-labelledby="title desc">
+ <title id="title">Listening to young minds</title>
+ <desc id="desc">Five connected lights surround two open profiles beneath a rising horizon.</desc>
+ <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0a1d30"/><stop offset="1" stop-color="#184b55"/></linearGradient><linearGradient id="gold" x2="0" y2="1"><stop stop-color="#ffe6a0"/><stop offset="1" stop-color="#c99440"/></linearGradient><radialGradient id="aura"><stop stop-color="#65bdb3" stop-opacity=".28"/><stop offset="1" stop-color="#65bdb3" stop-opacity="0"/></radialGradient></defs>
+ <rect width="1200" height="600" rx="24" fill="url(#bg)"/>
+ <circle cx="605" cy="300" r="270" fill="url(#aura)"/>
+ <path d="M0 498Q330 430 605 480T1200 430V600H0Z" fill="#081b2b"/>
+ <g fill="none" stroke="#8ebbb4" stroke-width="3" opacity=".53"><path d="M280 172 445 122 609 168 771 112 947 190"/><path d="M280 172 332 330 464 404 609 168 735 365 947 190"/><path d="M445 122 464 404 735 365 771 112"/></g>
+ <g fill="url(#gold)"><circle cx="280" cy="172" r="17"/><circle cx="445" cy="122" r="13"/><circle cx="609" cy="168" r="15"/><circle cx="771" cy="112" r="13"/><circle cx="947" cy="190" r="17"/></g>
+ <g fill="#132e3c" stroke="#cba365" stroke-width="5"><path d="M400 510c-15-51-6-115 25-158 14-21 20-46 17-70-4-30 10-61 40-78 38-22 90-15 118 18 17 19 22 39 22 67 0 27 14 40 27 60 9 14 5 26-14 30l-23 5-6 44c-3 23-20 32-45 33l-5 49z"/><path d="M710 510c18-53 12-106-10-151-10-20-15-46-14-71 2-50 33-83 81-88 54-6 91 29 96 73 3 24-4 47 7 71l17 29c7 12 2 23-13 27l-20 3-6 47c-3 25-24 34-56 33l-3 27z"/></g>
+ <g stroke="#d4af70" stroke-width="4" fill="none" stroke-linecap="round"><path d="M573 332q35-27 69-2"/><path d="M765 334q-26-18-55 0"/><path d="M545 370q27 16 53-2"/><path d="M735 370q24 12 44-4"/></g>
+ <path d="M465 522Q603 474 735 519" fill="none" stroke="#74a99e" stroke-width="5" opacity=".7"/>
+ <g fill="#d6b16e" opacity=".55"><circle cx="193" cy="369" r="4"/><circle cx="1006" cy="308" r="4"/><circle cx="963" cy="91" r="3"/></g>
+</svg>
