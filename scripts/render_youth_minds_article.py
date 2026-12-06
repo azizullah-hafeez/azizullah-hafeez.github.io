@@ -57,7 +57,7 @@ def render_body(lang, content):
   else:
    klass = 'youth-paragraph'
   out.append(f'<p class="{klass}">{escape(part)}</p>')
- links = ''.join(f'<a href="#{lang}-theme-{i}"><span>{i:02}</span>{escape(label)}</a>' for i,label in enumerate(headings[:5],1))
+ links = ''.join(f'<a href="/article-how-young-people-think.html?lang={lang}#{lang}-theme-{i}"><span>{i:02}</span>{escape(label)}</a>' for i,label in enumerate(headings[:5],1))
  map_html = f'<nav class="youth-map" aria-label="{escape(META[lang]["map"],quote=True)}"><div class="youth-map-title">{escape(META[lang]["map"])}</div><div class="youth-map-grid">{links}</div></nav>'
  # The source order and paragraph text stay intact; the map is supplementary navigation.
  return '\n'.join(out[:2] + [map_html] + out[2:])

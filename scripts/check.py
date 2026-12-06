@@ -84,6 +84,7 @@ youth=(root/'article-how-young-people-think.html').read_text()
 assert youth.count('class="youth-map"')==4
 assert youth.count('class="youth-hero"')==4
 assert youth.count('class="youth-heading"')==24
+assert youth.count('href="/article-how-young-people-think.html?lang=')==20
 assert youth.count('https://www.facebook.com/share/p/1Ceg67PpdZ/')==9
 assert youth.count('ترجمۀ فارسی: عزیزالله حفیظ')==1
 assert 'إن العقول الشابة ليست مشكلة ينبغي أن نتخلص منها' in youth
