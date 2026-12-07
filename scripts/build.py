@@ -2,6 +2,7 @@
 """Build every public page from shared includes, including multilingual SEO metadata."""
 from pathlib import Path
 import re, hashlib, json, subprocess, sys
+from html import escape, unescape
 ROOT=Path(__file__).resolve().parents[1]
 BASE='https://azizullah-hafeez.github.io'
 LANGS=('en','fa','ps','ar')
@@ -96,6 +97,15 @@ def localized_seo(text,filename,lang):
  if not data and filename in PAGE_SEO:
   title,desc=PAGE_SEO[filename][lang]
   data={'title':title,'ogTitle':title,'description':desc}
+ if not data and lang!='en' and filename in article_index and not re.search(r'[؀-ۿ]',title_text(text)):
+  post=article_index[filename]
+  title=post.get('title',{}).get(lang)
+  description=post.get('excerpt',{}).get(lang)
+  if title and description:
+   name='عزيز الله حفيظ' if lang=='ar' else 'عزیزالله حفیظ'
+   title=escape(unescape(title),quote=True)
+   description=escape(unescape(description),quote=True)
+   data={'title':title+' — '+name,'ogTitle':title+' — '+name,'description':description}
  if data.get('title'): text=set_title(text,data['title'])
  if data.get('description'): text=set_meta(text,'description',data['description'])
  if data.get('ogTitle'): text=set_meta(text,'og:title',data['ogTitle'],True)
@@ -205,6 +215,8 @@ if managed_posts:
  combined.sort(key=lambda post:post['date'],reverse=True)
  post_file.write_text('const BLOG_POSTS='+json.dumps(combined,ensure_ascii=False,separators=(',',':'))+';\n')
  existing=combined
+
+article_index={'article-'+post['id']+'.html':post for post in existing}
 
 for source in sources:
  text=expand(source.read_text())
