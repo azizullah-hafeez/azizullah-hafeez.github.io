@@ -9,6 +9,7 @@
 <link rel="alternate" hreflang="ar" href="https://azizullah-hafeez.github.io/ar/courses.html">
 <link rel="alternate" hreflang="x-default" href="https://azizullah-hafeez.github.io/courses.html"><title>Courses — Azizullah Hafeez</title><link rel="stylesheet" href="assets/styles/courses.css?v=05b14b0998c8"><link rel="stylesheet" href="fonts.css?v=cf8dea70265b">
 <link rel="stylesheet" href="assets/styles/social-features.css?v=6542619ab392"><link rel="stylesheet" href="assets/styles/site.css?v=6978e529aac2">
+<link rel="stylesheet" href="assets/styles/invitation.css?v=962aa84b3e7d">
 <!-- Cloudflare Web Analytics -->
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"a1492f2f8a81419e9808279096ab7b60"}'></script>
 <!-- End Cloudflare Web Analytics -->
@@ -24,5 +25,26 @@
 </div>
 <div class="unified-langs" aria-label="Choose language"><button class="lang" data-lang="en" data-l="en" lang="en">EN</button><button class="lang" data-lang="fa" data-l="fa" lang="fa">فارسی</button><button class="lang" data-lang="ps" data-l="ps" lang="ps">پښتو</button><button class="lang" data-lang="ar" data-l="ar" lang="ar">العربية</button></div>
 </nav>
-</header><section class="hero"><div><div class="eyebrow" data-t="eyebrow">Learning · Skills · Growth</div><h1 data-t="title">Courses and private guidance.</h1><p data-t="intro">Practical learning experiences led by Assistant Professor Azizullah Hafeez, designed for students, professionals, and lifelong learners.</p></div></section><div class="notice" data-t="notice">Registration is open. Fees are determined by residence and confirmed privately after you submit the form.</div><main class="wrap"><div class="grid" id="cards"></div><section class="how"><h2 data-t="howTitle">How registration will work</h2><div class="steps"><div class="step"><strong data-t="s1t">1 · Choose</strong><span data-t="s1">Review the course, schedule, capacity, and fee.</span></div><div class="step"><strong data-t="s2t">2 · Register</strong><span data-t="s2">Submit your contact details; payment is confirmed manually.</span></div><div class="step"><strong data-t="s3t">3 · Confirm</strong><span data-t="s3">Payment is checked manually and your place is confirmed.</span></div></div></section></main><footer>© 2026 Azizullah Hafeez<div class="site-follow" aria-label="Follow Azizullah Hafeez"><span class="site-follow__label" data-follow-label>Follow</span><a href="https://www.instagram.com/azizullah.hafeez/" target="_blank" rel="me noopener">Instagram</a><a href="https://www.facebook.com/ahia74" target="_blank" rel="me noopener">Facebook</a><a href="https://www.youtube.com/@AzizullahHafeez" target="_blank" rel="me noopener">YouTube</a></div></footer><script src="assets/scripts/courses.js?v=adf6f47d988b"></script><script src="assets/scripts/site.js?v=0faf260541fe"></script>
+</header><section class="hero"><div><div class="eyebrow" data-t="eyebrow">Learning · Skills · Growth</div><h1 data-t="title">Courses and private guidance.</h1><p data-t="intro">Practical learning experiences led by Assistant Professor Azizullah Hafeez, designed for students, professionals, and lifelong learners.</p></div></section><div class="notice" data-t="notice">Registration is open. Fees are determined by residence and confirmed privately after you submit the form.</div><main class="wrap"><div class="grid" id="cards"></div><section class="how"><h2 data-t="howTitle">How registration will work</h2><div class="steps"><div class="step"><strong data-t="s1t">1 · Choose</strong><span data-t="s1">Review the course, schedule, capacity, and fee.</span></div><div class="step"><strong data-t="s2t">2 · Register</strong><span data-t="s2">Submit your contact details; payment is confirmed manually.</span></div><div class="step"><strong data-t="s3t">3 · Confirm</strong><span data-t="s3">Payment is checked manually and your place is confirmed.</span></div></div></section><section class="invite" id="registration" aria-labelledby="registration-title">
+  <h2 id="registration-title" data-register="title">Request course registration</h2>
+  <p class="intro" data-register="intro">Choose a course and leave your details. Enter an email address or a phone number so you can be contacted.</p>
+  <form id="course-form" method="post" data-endpoint="https://formspree.io/f/moewqoey">
+    <input type="hidden" name="request_type" value="Course registration">
+    <input type="hidden" name="subject" value="New course registration request">
+    <div class="invite-grid">
+      <label class="wide"><span data-register="course">Course or consultation (required)</span><select name="course" id="registration-course" required><option value="" data-register="choose">Choose a course or consultation</option></select></label>
+      <label><span data-register="name">Full name (required)</span><input name="name" autocomplete="name" required maxlength="120"></label>
+      <label><span data-register="email">Email</span><input name="email" type="email" dir="ltr" autocomplete="email" maxlength="254"></label>
+      <label><span data-register="country">City and country of residence (required)</span><input name="residence" required maxlength="100"></label>
+      <label><span data-register="phone">Phone or WhatsApp number</span><input name="phone_or_whatsapp" type="tel" dir="ltr" autocomplete="tel" maxlength="40"></label>
+      <label class="wide"><span data-register="notes">Question or note (optional)</span><textarea name="message" rows="3" maxlength="1200"></textarea></label>
+    </div>
+    <div hidden aria-hidden="true"><label>Leave blank<input name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+    <p class="form-note" data-register="privacy">Your details are sent to the course organiser through Formspree. No payment is taken here. Submitting a request does not reserve a place.</p>
+    <button class="invite-submit" type="submit" data-register="send" disabled>Send registration request</button>
+    <p id="registration-status" class="invite-status" role="status" aria-live="polite"></p>
+    <noscript><p>Enable JavaScript to submit online, or use the email link below.</p></noscript>
+  </form>
+  <p><a href="mailto:azizullah.hafeez@ghalib.edu.af" data-register="fallback">Or contact me by email</a></p>
+</section></main><footer>© 2026 Azizullah Hafeez<div class="site-follow" aria-label="Follow Azizullah Hafeez"><span class="site-follow__label" data-follow-label>Follow</span><a href="https://www.instagram.com/azizullah.hafeez/" target="_blank" rel="me noopener">Instagram</a><a href="https://www.facebook.com/ahia74" target="_blank" rel="me noopener">Facebook</a><a href="https://www.youtube.com/@AzizullahHafeez" target="_blank" rel="me noopener">YouTube</a></div></footer><script src="assets/scripts/courses.js?v=99aeb5b09cdd"></script><script src="assets/scripts/site.js?v=0faf260541fe"></script>
 </body></html>
