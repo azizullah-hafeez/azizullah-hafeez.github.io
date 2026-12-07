@@ -45,6 +45,9 @@ function render() {
  }).join('');
  checkContact();
  showStatus();
+ const target = new URL(location.href);
+ target.hash = 'registration';
+ document.querySelectorAll('#cards a[data-course]').forEach(link => { link.href = target.href; });
 }
 document.getElementById('cards').addEventListener('click', event => {
  const link = event.target.closest('a[data-course]');
