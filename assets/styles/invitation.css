@@ -18,3 +18,41 @@
 .invite-status:not(:empty) { margin-block:1rem 0; font-weight:600; }
 .invite-status:empty { margin:0; }
 @media (max-width:540px) { .invite-grid { grid-template-columns:1fr; } }
+
+/* Invitation footer: keep the site-wide social links, styled for this page. */
+.invite-footer { background:#12212d; color:#fff; border-block-start:1px solid #273744; }
+.invite-footer__inner {
+ width:min(72rem,calc(100% - 2rem)); margin-inline:auto; padding-block:1.6rem;
+ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between;
+ column-gap:2rem; row-gap:1rem;
+}
+.invite-footer__copyright { color:#c5ced6; font-size:.84rem; }
+.invite-footer .site-follow { display:flex; flex-wrap:wrap; align-items:center; gap:.55rem; }
+.invite-footer .site-follow__label { margin-inline-end:.35rem; color:#f2cb77; font-size:.87rem; font-weight:700; }
+.invite-footer .site-follow a {
+ display:inline-flex; align-items:center; justify-content:center; gap:.42rem;
+ min-height:44px; box-sizing:border-box; padding:.38rem .72rem; direction:ltr;
+ border:1px solid #506170; border-radius:.6rem; background:#1d2e3c; color:#f8fafc;
+ font:600 .82rem/1.15 system-ui,sans-serif; text-decoration:none;
+}
+.invite-footer .site-follow a:hover { background:#2c4050; border-color:#f2cb77; }
+.invite-footer .site-follow a:focus-visible { outline:2px solid #f2cb77; outline-offset:3px; }
+.invite-footer .site-follow a::before {
+ content:""; inline-size:1rem; block-size:1rem; flex:none;
+ background:currentColor; mask:var(--social-icon) center/contain no-repeat;
+}
+.invite-footer a[href*="instagram.com"] {
+ --social-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Crect x='3' y='3' width='18' height='18' rx='5'/%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Ccircle cx='17.5' cy='6.7' r='1' fill='black' stroke='none'/%3E%3C/svg%3E");
+}
+.invite-footer a[href*="facebook.com"] {
+ --social-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M14.2 21v-8.1h2.7l.4-3.2h-3.1v-2c0-.9.3-1.5 1.6-1.5h1.7V3.4c-.3 0-1.3-.2-2.5-.2-2.5 0-4.3 1.5-4.3 4.4v2.1H8v3.2h2.7V21z'/%3E%3C/svg%3E");
+}
+.invite-footer a[href*="youtube.com"] {
+ --social-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M7 5h10a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4zm3 3.5v7l6-3.5-6-3.5z'/%3E%3C/svg%3E");
+}
+@media (max-width:680px) {
+ .invite-footer__inner { justify-content:center; text-align:center; }
+ .invite-footer__copyright { inline-size:100%; }
+ .invite-footer .site-follow { justify-content:center; }
+ .invite-footer .site-follow__label { flex-basis:100%; margin-inline-end:0; }
+}
