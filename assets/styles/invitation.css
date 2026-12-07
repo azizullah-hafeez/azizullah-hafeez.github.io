@@ -1,0 +1,20 @@
+.invite { width:min(44rem,calc(100% - 2rem)); margin:clamp(2rem,6vw,4.5rem) auto; }
+.invite h1 { font-size:clamp(2rem,6vw,3.6rem); line-height:1.3; margin:0 0 .65rem; }
+.invite .intro { max-width:37rem; margin-block:0 1.7rem; }
+.invite form { padding:clamp(1rem,4vw,2rem); background:#fffdf7; color:#222; border:1px solid #d3c9b8; border-radius:1rem; }
+.invite fieldset { min-inline-size:0; padding:0; margin:0 0 1rem; border:0; }
+.invite legend { font-weight:700; padding:0; margin:0 0 .55rem; }
+.invite-kind label { display:inline-flex; align-items:center; gap:.45rem; margin-inline-end:1.1rem; min-height:44px; }
+.invite-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin-block-end:1rem; }
+.invite-grid label { display:flex; flex-direction:column; gap:.35rem; min-width:0; }
+.invite-grid .wide { grid-column:1/-1; }
+.invite-grid input,.invite-grid select,.invite-grid textarea { box-sizing:border-box; width:100%; min-height:44px; border:1px solid #8b8171; border-radius:.45rem; font:inherit; font-size:1rem; padding:.55rem .65rem; color:#202124; background:#fff; }
+.invite-grid textarea { resize:vertical; }
+.invite fieldset[hidden],.invite [hidden] { display:none !important; }
+.invite .form-note { font-size:.92rem; margin-block:1rem; }
+.invite-submit { min-height:44px; background:#243c33; color:#fff; border:0; border-radius:.485rem; padding:.65rem 1.2rem; font:inherit; cursor:pointer; }
+.invite-submit:disabled { opacity:.55; cursor:default; }
+.invite :focus-visible { outline:3px solid #1b637d; outline-offset:3px; }
+.invite-status:not(:empty) { margin-block:1rem 0; font-weight:600; }
+.invite-status:empty { margin:0; }
+@media (max-width:540px) { .invite-grid { grid-template-columns:1fr; } }

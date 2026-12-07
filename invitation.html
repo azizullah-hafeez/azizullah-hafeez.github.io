@@ -1,0 +1,76 @@
+<!doctype html><html lang="en"><head>
+<script data-lang-init>
+(()=>{try{const r=document.documentElement,v=['en','fa','ps','ar'],p=location.pathname.split('/').filter(Boolean)[0],q=new URLSearchParams(location.search).get('lang'),s=localStorage.getItem('hafeez-language'),i=r.lang;const l=v.includes(p)?p:v.includes(q)?q:v.includes(s)?s:v.includes(i)?i:'en';r.lang=l;r.dir=l==='en'?'ltr':'rtl'}catch(_){}})();
+</script>
+<base href="/">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Invite Azizullah Hafeez to speak or propose a research collaboration.">
+<link rel="stylesheet" href="fonts.css?v=cf8dea70265b"><link rel="stylesheet" href="assets/styles/site.css?v=6978e529aac2"><link rel="stylesheet" href="assets/styles/invitation.css?v=962aa84b3e7d">
+<title>Invitations and collaboration | Azizullah Hafeez</title>
+<!-- Cloudflare Web Analytics -->
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"a1492f2f8a81419e9808279096ab7b60"}'></script>
+<!-- End Cloudflare Web Analytics -->
+
+<link rel="canonical" href="https://azizullah-hafeez.github.io/invitation.html">
+<link rel="alternate" hreflang="en" href="https://azizullah-hafeez.github.io/en/invitation.html">
+<link rel="alternate" hreflang="fa" href="https://azizullah-hafeez.github.io/fa/invitation.html">
+<link rel="alternate" hreflang="ps" href="https://azizullah-hafeez.github.io/ps/invitation.html">
+<link rel="alternate" hreflang="ar" href="https://azizullah-hafeez.github.io/ar/invitation.html">
+<link rel="alternate" hreflang="x-default" href="https://azizullah-hafeez.github.io/invitation.html">
+<script type="application/ld+json" data-generated-seo="breadcrumb">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://azizullah-hafeez.github.io/"},{"@type":"ListItem","position":2,"name":"Invitations and collaboration | Azizullah Hafeez","item":"https://azizullah-hafeez.github.io/invitation.html"}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+</head><body><header><nav id="siteNav" class="unified-nav" aria-label="Main navigation">
+<a class="unified-brand" href="index.html">AZIZULLAH HAFEEZ</a>
+<button class="unified-menu" type="button" aria-controls="unifiedLinks" aria-expanded="false">☰ <span data-site-label="menu">Menu</span></button>
+<div class="unified-links" id="unifiedLinks">
+<a href="index.html" data-site-label="home">Home</a><a href="index.html#work" data-site-label="work">Work</a><a href="index.html#research" data-site-label="research">Research</a><a href="blog.html" data-site-label="blog">Blog</a><a href="courses.html" data-site-label="courses">Courses</a><a href="activities.html" data-site-label="activities">Activities</a><a href="media.html" data-site-label="media">Media</a><a href="index.html#publications" data-site-label="works">Publications</a><a href="index.html#contact" data-site-label="contact">Connect</a>
+</div>
+<div class="unified-langs" aria-label="Choose language"><button class="lang" data-lang="en" data-l="en" lang="en">EN</button><button class="lang" data-lang="fa" data-l="fa" lang="fa">فارسی</button><button class="lang" data-lang="ps" data-l="ps" lang="ps">پښتو</button><button class="lang" data-lang="ar" data-l="ar" lang="ar">العربية</button></div>
+</nav>
+</header>
+<main class="invite" id="main">
+  <h1 data-invite="title">Invitations and collaboration</h1>
+  <p class="intro" data-invite="intro">Invite me to speak or propose a research collaboration. I’ll reply using the email you provide.</p>
+  <form id="invite-form" method="post" data-endpoint="https://formspree.io/f/moewqoey">
+    <fieldset class="invite-kind">
+      <legend data-invite="kind">Request type</legend>
+      <label><input name="request_type" type="radio" value="Speaking invitation" checked> <span data-invite="speak">Speaking invitation</span></label>
+      <label><input name="request_type" type="radio" value="Research collaboration"> <span data-invite="research">Research collaboration</span></label>
+    </fieldset>
+    <div class="invite-grid">
+      <label><span data-invite="name">Name (required)</span><input name="name" autocomplete="name" required maxlength="120"></label>
+      <label><span data-invite="email">Email (required)</span><input name="email" type="email" dir="ltr" autocomplete="email" required maxlength="254"></label>
+      <label class="wide"><span data-invite="org">Organisation</span><input name="organisation" autocomplete="organization" maxlength="160"></label>
+      <label class="wide"><span data-invite="topic">Topic (required)</span><input name="topic" required maxlength="240"></label>
+      <label class="wide"><span data-invite="details">Brief description</span><textarea name="details" rows="4" maxlength="2000"></textarea></label>
+    </div>
+    <fieldset class="invite-grid invite-extra" id="speaking-fields">
+      <legend data-invite="aboutSpeak">About the event</legend>
+      <label><span data-invite="date">Proposed date</span><input name="proposed_date" type="date"></label>
+      <label><span data-invite="format">Format</span><select name="event_format">
+        <option value="" data-invite="choose">Select (optional)</option><option value="Online" data-invite="online">Online</option><option value="In person" data-invite="person">In person</option><option value="Hybrid" data-invite="hybrid">Hybrid</option>
+      </select></label>
+      <label class="wide"><span data-invite="audience">Audience and location (if in person)</span><input name="audience_and_location" maxlength="240"></label>
+    </fieldset>
+    <fieldset class="invite-grid invite-extra" id="research-fields" hidden disabled>
+      <legend data-invite="aboutResearch">About the collaboration</legend>
+      <label><span data-invite="collab">Type of collaboration</span><input name="collaboration_type" maxlength="160"></label>
+      <label><span data-invite="deadline">Deadline</span><input name="deadline" type="date"></label>
+    </fieldset>
+    <div class="invite-grid">
+      <label><span id="budget-label" data-invite="fee">Honorarium</span><select id="budget-status" name="budget_status">
+        <option value="" data-invite="choose">Select (optional)</option><option value="Confirmed budget" data-invite="confirmed">Budget available</option><option value="Negotiable" data-invite="negotiable">Negotiable</option><option value="No budget" data-invite="none">No budget</option>
+      </select></label>
+      <label id="budget-amount" hidden><span data-invite="amount">Amount and currency (optional)</span><input name="budget_amount_and_currency" maxlength="60" disabled></label>
+      <label class="wide"><span data-invite="link">Relevant link (optional)</span><input name="reference_link" type="url" dir="ltr" placeholder="https://" maxlength="350"></label>
+    </div>
+    <div hidden aria-hidden="true"><label>Leave blank<input name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+    <p class="form-note" data-invite="privacy">Formspree processes these details so I can respond. Please don’t include confidential material. Submitting a request does not confirm an invitation or commitment.</p>
+    <button class="invite-submit" type="submit" data-invite="send" disabled>Send request</button>
+    <p id="invite-status" class="invite-status" role="status" aria-live="polite"></p>
+  </form>
+  <p><a href="mailto:azizullah.hafeez@ghalib.edu.af" data-invite="fallback">Or contact me by email</a></p>
+</main>
+<footer>© 2026 Azizullah Hafeez<div class="site-follow" aria-label="Follow Azizullah Hafeez"><span class="site-follow__label" data-follow-label>Follow</span><a href="https://www.instagram.com/azizullah.hafeez/" target="_blank" rel="me noopener">Instagram</a><a href="https://www.facebook.com/ahia74" target="_blank" rel="me noopener">Facebook</a><a href="https://www.youtube.com/@AzizullahHafeez" target="_blank" rel="me noopener">YouTube</a></div></footer>
+<script src="assets/scripts/site.js?v=0faf260541fe"></script><script src="assets/scripts/invitation.js?v=223580a595e5"></script></body></html>

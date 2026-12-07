@@ -1,0 +1,51 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Invite Azizullah Hafeez to speak or propose a research collaboration.">
+<link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="assets/styles/site.css"><link rel="stylesheet" href="assets/styles/invitation.css">
+<title>Invitations and collaboration | Azizullah Hafeez</title>
+</head><body><header>{{ include: navigation.html }}</header>
+<main class="invite" id="main">
+  <h1 data-invite="title">Invitations and collaboration</h1>
+  <p class="intro" data-invite="intro">Invite me to speak or propose a research collaboration. I’ll reply using the email you provide.</p>
+  <form id="invite-form" method="post" data-endpoint="https://formspree.io/f/moewqoey">
+    <fieldset class="invite-kind">
+      <legend data-invite="kind">Request type</legend>
+      <label><input name="request_type" type="radio" value="Speaking invitation" checked> <span data-invite="speak">Speaking invitation</span></label>
+      <label><input name="request_type" type="radio" value="Research collaboration"> <span data-invite="research">Research collaboration</span></label>
+    </fieldset>
+    <div class="invite-grid">
+      <label><span data-invite="name">Name (required)</span><input name="name" autocomplete="name" required maxlength="120"></label>
+      <label><span data-invite="email">Email (required)</span><input name="email" type="email" dir="ltr" autocomplete="email" required maxlength="254"></label>
+      <label class="wide"><span data-invite="org">Organisation</span><input name="organisation" autocomplete="organization" maxlength="160"></label>
+      <label class="wide"><span data-invite="topic">Topic (required)</span><input name="topic" required maxlength="240"></label>
+      <label class="wide"><span data-invite="details">Brief description</span><textarea name="details" rows="4" maxlength="2000"></textarea></label>
+    </div>
+    <fieldset class="invite-grid invite-extra" id="speaking-fields">
+      <legend data-invite="aboutSpeak">About the event</legend>
+      <label><span data-invite="date">Proposed date</span><input name="proposed_date" type="date"></label>
+      <label><span data-invite="format">Format</span><select name="event_format">
+        <option value="" data-invite="choose">Select (optional)</option><option value="Online" data-invite="online">Online</option><option value="In person" data-invite="person">In person</option><option value="Hybrid" data-invite="hybrid">Hybrid</option>
+      </select></label>
+      <label class="wide"><span data-invite="audience">Audience and location (if in person)</span><input name="audience_and_location" maxlength="240"></label>
+    </fieldset>
+    <fieldset class="invite-grid invite-extra" id="research-fields" hidden disabled>
+      <legend data-invite="aboutResearch">About the collaboration</legend>
+      <label><span data-invite="collab">Type of collaboration</span><input name="collaboration_type" maxlength="160"></label>
+      <label><span data-invite="deadline">Deadline</span><input name="deadline" type="date"></label>
+    </fieldset>
+    <div class="invite-grid">
+      <label><span id="budget-label" data-invite="fee">Honorarium</span><select id="budget-status" name="budget_status">
+        <option value="" data-invite="choose">Select (optional)</option><option value="Confirmed budget" data-invite="confirmed">Budget available</option><option value="Negotiable" data-invite="negotiable">Negotiable</option><option value="No budget" data-invite="none">No budget</option>
+      </select></label>
+      <label id="budget-amount" hidden><span data-invite="amount">Amount and currency (optional)</span><input name="budget_amount_and_currency" maxlength="60" disabled></label>
+      <label class="wide"><span data-invite="link">Relevant link (optional)</span><input name="reference_link" type="url" dir="ltr" placeholder="https://" maxlength="350"></label>
+    </div>
+    <div hidden aria-hidden="true"><label>Leave blank<input name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+    <p class="form-note" data-invite="privacy">Formspree processes these details so I can respond. Please don’t include confidential material. Submitting a request does not confirm an invitation or commitment.</p>
+    <button class="invite-submit" type="submit" data-invite="send" disabled>Send request</button>
+    <p id="invite-status" class="invite-status" role="status" aria-live="polite"></p>
+  </form>
+  <p><a href="mailto:azizullah.hafeez@ghalib.edu.af" data-invite="fallback">Or contact me by email</a></p>
+</main>
+<footer>© 2026 Azizullah Hafeez{{ include: follow.html }}</footer>
+<script src="assets/scripts/site.js"></script><script src="assets/scripts/invitation.js"></script></body></html>
