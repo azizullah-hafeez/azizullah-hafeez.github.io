@@ -22,7 +22,7 @@ jobs:
           AFTER_SHA: ${{ github.sha }}
         run: |
           python - <<'PY'
-          import json, os, subprocess, urllib.request, xml.etree.ElementTree as ET
+          import json, os, subprocess, time, urllib.request, urllib.error, xml.etree.ElementTree as ET
           before=os.environ['BEFORE_SHA'];after=os.environ['AFTER_SHA'];origin=os.environ['SITE_ORIGIN'].rstrip('/')
           zero='0'*40
           if before==zero:
@@ -48,8 +48,24 @@ jobs:
           if not urls:
               raise SystemExit(0)
           key=os.environ['INDEXNOW_KEY']
+          # Wait for GitHub Pages to deploy the exact key file before submitting.
+          key_url=origin+'/'+key+'.txt'
+          for attempt in range(18):
+              try:
+                  with urllib.request.urlopen(key_url+'?revision='+after,timeout=20) as check:
+                      if check.read().decode('utf-8').strip()==key:
+                          break
+              except (OSError,UnicodeError):
+                  pass
+              time.sleep(20)
+          else:
+              raise SystemExit('IndexNow: public key file does not match expected key')
           payload=json.dumps({'host':'azizullah-hafeez.github.io','key':key,'keyLocation':origin+'/'+key+'.txt','urlList':urls}).encode()
           req=urllib.request.Request('https://api.indexnow.org/indexnow',data=payload,headers={'Content-Type':'application/json; charset=utf-8'},method='POST')
-          with urllib.request.urlopen(req,timeout=30) as response:
-              print('IndexNow:',response.status,'URLs:',len(urls))
+          try:
+              with urllib.request.urlopen(req,timeout=30) as response:
+                  print('IndexNow:',response.status,'URLs:',len(urls))
+          except urllib.error.HTTPError as error:
+              print('IndexNow HTTP error:',error.code,error.read(1000).decode('utf-8','replace'))
+              raise
           PY

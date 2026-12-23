@@ -13,3 +13,6 @@ ACTIVITIES.unshift({
     ar:'قدمت بحثاً باللغة الإنجليزية يقترح إطاراً من أربعة مبادئ للموازنة بين الالتزام الإيماني والموضوعية الأكاديمية في تدريس مقارنة الأديان بالتعليم العالي الإسلامي.'
   }
 });
+
+// The activity date is the event date, not the date the website record was added.
+ACTIVITIES.sort((a,b)=>String(b.date||b.year||'').localeCompare(String(a.date||a.year||'')));
