@@ -108,4 +108,18 @@ for language in ('en','fa','ps','ar'):
 assert home.count('class="work"')==3
 assert 'class="all-publications" href="publications.html"' in home
 
+# Every generated route must expose the same seven main menu links.
+expected_nav=['home','works','blog','courses','activities','media','contact']
+for path in list(root.glob('*.html'))+[p for l in ('en','fa','ps','ar') for p in (root/l).glob('*.html')]:
+ nav=re.search(r'<nav id="siteNav".*?</nav>',path.read_text(),re.S)
+ assert nav,path
+ assert re.findall(r'<a[^>]*data-site-label="([^"]+)"',nav[0])==expected_nav,path
+ assert 'href="contact.html" data-site-label="contact"' in nav[0],path
+for language in ('en','fa','ps','ar'):
+ contact=(root/language/'contact.html').read_text()
+ assert 'mailto:azizullah.hafeez@ghalib.edu.af' in contact
+ assert 'mailto:hafeez.ahia@gmail.com' in contact
+ assert '/'+language+'/invitation.html' in contact
+ assert '/'+language+'/contact.html' in (root/'sitemap.xml').read_text()
+
 print('Validated',count,'pages.')

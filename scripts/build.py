@@ -30,6 +30,12 @@ PAGE_SEO={
   'ps':('عزیزالله حفیظ — څېړونکی او د پوهنتون استاد','د عزیزالله حفیظ رسمي وېبپاڼه؛ د ادیانو څېړونکی، د پوهنتون استاد، د علمي څېړنو مدیر او لیکوال په هرات، افغانستان کې.'),
   'ar':('عزيز الله حفيظ — باحث وأستاذ جامعي','الموقع الرسمي لعزيز الله حفيظ؛ باحث في مقارنة الأديان، وأستاذ جامعي، ومدير للبحث العلمي وكاتب في هرات، أفغانستان.')
  },
+ 'contact.html':{
+  'en':('Contact and academic collaboration — Azizullah Hafeez','Choose the appropriate channel for academic or general correspondence, invitations and research collaboration.'),
+  'fa':('ارتباط و همکاری علمی — عزیزالله حفیظ','برای مکاتبات علمی و عمومی، دعوت به سخنرانی و همکاری پژوهشی، مسیر مرتبط با موضوع خود را انتخاب کنید.'),
+  'ps':('اړیکه او علمي همکاري — عزیزالله حفیظ','د علمي او عمومي اړیکو، ویناوو ته بلنې او څېړنیزې همکارۍ لپاره له اړوندې لارې اړیکه ونیسئ.'),
+  'ar':('التواصل والتعاون الأكاديمي — عزيز الله حفيظ','اختر قناة التواصل المناسبة للمراسلات الأكاديمية والعامة والدعوات والتعاون البحثي.')
+ },
  'publications.html':{
   'en':('Academic publications — Azizullah Hafeez','Journal articles, published conference papers and conference presentations by Azizullah Hafeez.'),
   'fa':('آثار علمی — عزیزالله حفیظ','مقالات مجلات علمی، مقالات منتشرشده در مجموعه\u200cمقالات همایش\u200cها و ارائه\u200cهای کنفرانسی عزیزالله حفیظ.'),
@@ -240,7 +246,7 @@ for source in sources:
   (folder/source.name).write_text(decorate(text,source.name,lang))
 
 base_urls=[
- ('','2026-12-23','monthly','1.0'),('publications.html','2026-12-23','monthly','0.9'),('blog.html',None,'weekly','0.9'),
+ ('','2026-12-23','monthly','1.0'),('publications.html','2026-12-23','monthly','0.9'),('contact.html','2026-12-23','monthly','0.8'),('blog.html',None,'weekly','0.9'),
  ('activities.html','2026-12-20',None,None),('media.html','2026-09-05',None,None),
  ('courses.html','2026-09-06','weekly','0.9'),
  ('event-ai-culture-webinar.html','2026-09-23','monthly','0.8'),

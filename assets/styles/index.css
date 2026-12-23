@@ -55,3 +55,9 @@
 #contact .contact-social a:hover{color:#f0c86b}
 @media(max-width:900px){#contact .contact-directory{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){#contact .contact-directory{grid-template-columns:1fr;gap:.75rem}#contact .contact-card{padding:1rem}#contact .contact-card p{margin-bottom:.65rem}#contact .contact-heading{margin-bottom:1rem}}
+
+/* A concise footer summary; detailed correspondence lives on the contact page. */
+#contact .contact-summary{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem 2rem}
+#contact .contact-summary p{max-width:680px;margin:0;color:#c4cfd4;font-size:.96rem}
+#contact .contact-summary-link{display:inline-block;border:1px solid #f0c86b73;color:#f0c86b;text-decoration:none;font-size:.9rem;padding:.65rem .95rem;font-weight:700}
+#contact .contact-summary-link:hover{background:#ffffff0a;color:#fff}

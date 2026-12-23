@@ -1,0 +1,20 @@
+/* Four-language professional contact directory, no additional form or extra clicks. */
+[data-contact-lang]{display:none}
+html[lang="en"] [data-contact-lang="en"],html[lang="fa"] [data-contact-lang="fa"],html[lang="ps"] [data-contact-lang="ps"],html[lang="ar"] [data-contact-lang="ar"]{display:block}
+.contact-page .directory-hero{padding-block:clamp(2.8rem,5vw,4.4rem)}
+.contact-page .directory-hero h1{font-size:clamp(2.15rem,4.7vw,3.9rem);line-height:1.2;letter-spacing:-.025em}
+.contact-page .directory-hero p{max-width:780px;margin-block:.7rem 0}
+.contact-page .directory-main{padding-block:2.5rem 4rem}
+.directory-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.directory-card{border:1px solid #d5cbb7;border-block-start:3px solid #c99a3d;padding:1.5rem;background:#fff;min-width:0;display:flex;flex-direction:column}
+.directory-card h2,.directory-affiliation h2{font-size:1.25rem;font-weight:750;color:#10283a;margin:0 0 .6rem;line-height:1.45}
+.directory-card p,.directory-affiliation p{margin:0 0 1.25rem;font-size:.97rem;color:#53646d;line-height:1.65}
+.directory-card .directory-link{color:#76551a;text-decoration:underline;text-underline-offset:4px;font-size:.95rem;font-weight:750;margin-top:auto;overflow-wrap:anywhere;line-height:1.55}
+.directory-link:hover,.directory-links a:hover{color:#081724}
+.directory-link bdi{unicode-bidi:isolate;overflow-wrap:anywhere}
+.directory-secondary{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:2rem;padding-top:1.5rem;border-top:1px solid #d5cbb7}
+.directory-affiliation h3{font-size:.95rem;margin:1rem 0 .5rem;color:#10283a}
+.directory-links{display:flex;flex-wrap:wrap;gap:.6rem 1rem}
+.directory-links a{font-weight:650;font-size:.92rem;color:#76551a;text-underline-offset:4px}
+@media(max-width:850px){.directory-grid{grid-template-columns:1fr 1fr}.directory-card:last-child{grid-column:1/-1}}
+@media(max-width:600px){.contact-page .directory-main{padding-block:1.4rem 2.5rem}.directory-grid,.directory-secondary{grid-template-columns:1fr;gap:.8rem}.directory-card{padding:1.1rem}.directory-secondary{gap:1.5rem}.directory-card p{margin-bottom:.7rem}.directory-card:last-child{grid-column:auto}}
