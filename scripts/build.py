@@ -188,7 +188,7 @@ def add_generated_schema(text,filename,canonical,lang):
       'jobTitle':'Assistant Professor and Director of the Scientific Research Centre',
       'affiliation':{'@type':'Organization','name':'Ghalib University'},
       'knowsLanguage':['Dari','Pashto','English','Arabic'],
-      'sameAs':['https://www.instagram.com/azizullah.hafeez/','https://www.facebook.com/ahia74','https://www.youtube.com/@AzizullahHafeez','https://medium.com/@ahia74']}}
+      'sameAs':['https://orcid.org/0009-0002-1554-3801','https://scholar.google.com/citations?user=DPwwyXQAAAAJ','https://www.instagram.com/azizullah.hafeez/','https://www.facebook.com/ahia74','https://www.youtube.com/@AzizullahHafeez','https://medium.com/@ahia74']}}
    ]}
   script='<script type="application/ld+json" data-generated-seo="profile">'+json.dumps(profile,ensure_ascii=False,separators=(',',':'))+'</script>'
  else:
