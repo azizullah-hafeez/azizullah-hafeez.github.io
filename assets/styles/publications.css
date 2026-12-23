@@ -31,3 +31,8 @@ html[dir="rtl"] .pub-section h2{font-family:inherit}
 .pub-entry .pub-original-title,.pub-entry .pub-citation[dir]{text-align:start;unicode-bidi:isolate}
 .pub-translation{font-size:.91rem;line-height:1.6;color:#596b75;margin:0 0 .7rem;overflow-wrap:anywhere}
 .pub-translation strong{font-weight:700}
+
+/* Localized citation first; source-language citation is subordinate. */
+.pub-source-original{font-size:.83rem;line-height:1.6;color:#66747a;margin:0 0 .55rem;overflow-wrap:anywhere}
+.pub-source-original strong{font-weight:650}
+.pub-source-original bdi{unicode-bidi:isolate}
