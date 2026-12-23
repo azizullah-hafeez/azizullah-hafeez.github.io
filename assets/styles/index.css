@@ -61,3 +61,8 @@
 #contact .contact-summary p{max-width:680px;margin:0;color:#c4cfd4;font-size:.96rem}
 #contact .contact-summary-link{display:inline-block;border:1px solid #f0c86b73;color:#f0c86b;text-decoration:none;font-size:.9rem;padding:.65rem .95rem;font-weight:700}
 #contact .contact-summary-link:hover{background:#ffffff0a;color:#fff}
+
+/* Original bibliographic title first, localized translation explicitly identified. */
+html[lang="en"] .work-translation[data-original-language="en"],html[lang="fa"] .work-translation[data-original-language="fa"],html[lang="ps"] .work-translation[data-original-language="ps"],html[lang="ar"] .work-translation[data-original-language="ar"]{display:none}
+.featured-works .original-work-title,.featured-works .original-work-citation{text-align:start;unicode-bidi:isolate}
+.featured-works .work-translation{margin-bottom:.65rem;font-size:.86rem;line-height:1.6;color:#53646d}

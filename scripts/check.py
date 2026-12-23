@@ -46,7 +46,7 @@ assert 'activity-herat-domestic-products-research.html' in (root/'sitemap.xml').
 conference_activity=(root/'activity-marghinani-conference-2026.html').read_text()
 conference_tags=Tags(conference_activity).tags
 assert {a['data-panel'] for _,a in conference_tags if 'data-panel' in a}=={'en','fa','ps','ar'}
-assert 'د امام برهان‌الدین مرغیناني -رحمه الله- په فقهي منهج کې عرف او معاصر تطبیقات' in conference_activity
+assert 'د امام برهان‌الدین مرغیناني --رحمه الله-- په فقهي منهج کې عرف او معاصر تطبیقات: د "الهدایه" پر بنسټ تحلیلي څېړنه' in conference_activity
 assert 'activity-marghinani-conference-2026.html' in (root/'sitemap.xml').read_text()
 imsic_activity=(root/'activity-imsic-2026-comparative-religion.html').read_text()
 imsic_tags=Tags(imsic_activity).tags
@@ -121,5 +121,15 @@ for language in ('en','fa','ps','ar'):
  assert 'mailto:hafeez.ahia@gmail.com' in contact
  assert '/'+language+'/invitation.html' in contact
  assert '/'+language+'/contact.html' in (root/'sitemap.xml').read_text()
+
+# Original paper headings are invariant across the four localized panels.
+ptext=(root/'publications.html').read_text()
+panels=re.split(r'(?=<div class="pub-panel" data-pub-lang="(?:en|fa|ps|ar)")',ptext)[1:]
+assert len(panels)==4
+expected_titles=['مطالعات تطبیقی ادیان و سواد دینی دیپلماتیک از دیدگاه اسلام: ظرفیت\u200cها و محدودیت\u200cها', 'بررسی تطبیقی احکام میراث در اسلام، یهودیت و مسیحیت', 'Teaching Comparative Religion in Islamic Higher Education: Balancing Faith Commitment and Academic Objectivity', 'باورهای جامعۀ افغانی پیرامون زلزله (جامعۀ مورد مطالعه: شهر هرات)', 'تداوم بازخوانی میراث فرهنگی عصر سلطان حسین بایقرا در هویت فرهنگی معاصر هرات: مطالعۀ مروری ـ تحلیلی', 'امیرعلی\u200cشیر نوایی به مثابۀ نخبۀ فرهنگی در حکومت سلطان حسین بایقرا: سنجش دیدگاه پاسخ\u200cدهندگان دربارۀ ابعاد شخصیتی، علمی، ادبی و اجتماعی', 'Teaching Comparative Religion in Islamic Higher Education: Balancing Faith Commitment and Academic Objectivity', 'د امام برهان\u200cالدین مرغیناني --رحمه الله-- په فقهي منهج کې عرف او معاصر تطبیقات: د "الهدایه" پر بنسټ تحلیلي څېړنه']
+for panel in panels:
+ actual=[unescape(x) for x in re.findall(r'<h3 class="pub-original-title"[^>]*>(.*?)</h3>',panel)]
+ assert actual==expected_titles,(actual,expected_titles)
+assert home.count('class="original-work-title"')==3
 
 print('Validated',count,'pages.')
