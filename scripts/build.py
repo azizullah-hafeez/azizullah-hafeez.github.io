@@ -25,10 +25,10 @@ lang_init='''<script data-lang-init>
 
 PAGE_SEO={
  'index.html':{
-  'en':('Azizullah Hafeez — Scholar, Educator & Public Thinker','Azizullah Hafeez is a scholar of comparative religion, assistant professor, research leader, and public educator based in Herat, Afghanistan.'),
-  'fa':('عزیزالله حفیظ — پژوهشگر، استاد دانشگاه و اندیشه‌ورز عمومی','وب‌سایت رسمی عزیزالله حفیظ؛ پژوهشگر مطالعات ادیان، پوهنیار، مدیر مرکز تحقیقات علمی و نویسنده در هرات افغانستان.'),
-  'ps':('عزیزالله حفیظ — څېړونکی، د پوهنتون استاد او عامه لیکوال','د عزیزالله حفیظ رسمي وېبپاڼه؛ د ادیانو څېړونکی، د پوهنتون استاد، د علمي څېړنو مدیر او لیکوال په هرات، افغانستان کې.'),
-  'ar':('عزيز الله حفيظ — باحث وأستاذ جامعي ومفكر عام','الموقع الرسمي لعزيز الله حفيظ؛ باحث في مقارنة الأديان، وأستاذ جامعي، ومدير للبحث العلمي وكاتب في هرات، أفغانستان.')
+  'en':('Azizullah Hafeez — Researcher and University Lecturer','Azizullah Hafeez is a scholar of comparative religion, assistant professor, research leader, and public educator based in Herat, Afghanistan.'),
+  'fa':('عزیزالله حفیظ — پژوهشگر و استاد دانشگاه','وب‌سایت رسمی عزیزالله حفیظ؛ پژوهشگر مطالعات ادیان، پوهنیار، مدیر مرکز تحقیقات علمی و نویسنده در هرات افغانستان.'),
+  'ps':('عزیزالله حفیظ — څېړونکی او د پوهنتون استاد','د عزیزالله حفیظ رسمي وېبپاڼه؛ د ادیانو څېړونکی، د پوهنتون استاد، د علمي څېړنو مدیر او لیکوال په هرات، افغانستان کې.'),
+  'ar':('عزيز الله حفيظ — باحث وأستاذ جامعي','الموقع الرسمي لعزيز الله حفيظ؛ باحث في مقارنة الأديان، وأستاذ جامعي، ومدير للبحث العلمي وكاتب في هرات، أفغانستان.')
  },
  'blog.html':{
   'en':('Articles & Essays — Azizullah Hafeez','Articles and essays by Azizullah Hafeez on religion, society, research, artificial intelligence, history, and human development.'),
