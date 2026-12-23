@@ -37,3 +37,21 @@
 .all-publications{display:inline-block;margin-top:1.25rem;padding:.65rem 1rem;border:1px solid #8b6b2f;color:#6d501a;text-decoration:none;font-weight:750}
 .all-publications:hover{text-decoration:underline}
 @media(max-width:780px){.featured-works{grid-template-columns:1fr}#publications .featured-works .work{border-inline-end:0;padding-inline:0}}
+
+/* Compact, practical professional contact directory. */
+#contact{padding-top:clamp(2.6rem,5vw,4rem)}
+#contact .contact-heading{margin-bottom:1.6rem}
+#contact .contact-heading h2{font-size:clamp(1.65rem,3.1vw,2.7rem);line-height:1.25}
+#contact .contact-directory{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+#contact .contact-card{border:1px solid #c4cfd435;border-block-start:2px solid #c99a3d;padding:1.15rem;background:#ffffff04;display:flex;flex-direction:column;min-width:0}
+#contact .contact-card h3{font-size:1.08rem;font-weight:750;color:#fff;margin:0 0 .45rem;line-height:1.45}
+#contact .contact-card p{font-size:.92rem;color:#c4cfd4;margin:0 0 1rem;line-height:1.65}
+#contact .contact-card a{color:#f0c86b;margin-top:auto;font-weight:650;font-size:.88rem;line-height:1.6;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+#contact .contact-card a:hover{color:#fff}
+#contact .contact-email bdi{overflow-wrap:anywhere;unicode-bidi:isolate}
+#contact .contact-social{display:flex;align-items:baseline;flex-wrap:wrap;gap:.5rem 1.2rem;margin-top:1.35rem;font-size:.88rem}
+#contact .contact-social span{font-weight:700;color:#d7e0e5}
+#contact .contact-social a{color:#c4cfd4;text-underline-offset:4px}
+#contact .contact-social a:hover{color:#f0c86b}
+@media(max-width:900px){#contact .contact-directory{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){#contact .contact-directory{grid-template-columns:1fr;gap:.75rem}#contact .contact-card{padding:1rem}#contact .contact-card p{margin-bottom:.65rem}#contact .contact-heading{margin-bottom:1rem}}
