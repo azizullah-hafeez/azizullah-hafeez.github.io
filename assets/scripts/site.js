@@ -2,9 +2,9 @@
 (()=>{
  const labels={
  en:{menu:'Menu',home:'Home',work:'Work',research:'Research',blog:'Blog',courses:'Courses',activities:'Activities',media:'Media',works:'Publications',contact:'Connect',share:'Share this article',copy:'Copy link',copied:'Copied!',follow:'Follow'},
- fa:{menu:'فهرست',home:'خانه',work:'حوزه‌های کاری',research:'پژوهش',blog:'بلاگ',courses:'دوره‌ها',activities:'فعالیت‌ها',media:'رسانه',works:'آثار',contact:'ارتباط',share:'اشتراک‌گذاری مقاله',copy:'کپی لینک',copied:'کپی شد!',follow:'دنبال کنید'},
- ps:{menu:'غورنۍ',home:'کور',work:'د کار برخې',research:'څېړنه',blog:'بلاګ',courses:'کورسونه',activities:'فعالیتونه',media:'رسنۍ',works:'آثار',contact:'اړیکه',share:'مقاله شریکه کړئ',copy:'لینک کاپي کړئ',copied:'کاپي شو!',follow:'تعقیب کړئ'},
- ar:{menu:'القائمة',home:'الرئيسية',work:'مجالات العمل',research:'البحث',blog:'المدونة',courses:'الدورات',activities:'الأنشطة',media:'الإعلام',works:'المؤلفات',contact:'تواصل',share:'مشاركة المقال',copy:'نسخ الرابط',copied:'تم النسخ!',follow:'تابعني'}};
+ fa:{menu:'فهرست',home:'خانه',work:'حوزه‌های کاری',research:'پژوهش',blog:'بلاگ',courses:'دوره‌ها',activities:'فعالیت‌ها',media:'رسانه',works:'آثار علمی',contact:'ارتباط',share:'اشتراک‌گذاری مقاله',copy:'کپی لینک',copied:'کپی شد!',follow:'دنبال کنید'},
+ ps:{menu:'غورنۍ',home:'کور',work:'د کار برخې',research:'څېړنه',blog:'بلاګ',courses:'کورسونه',activities:'فعالیتونه',media:'رسنۍ',works:'علمي آثار',contact:'اړیکه',share:'مقاله شریکه کړئ',copy:'لینک کاپي کړئ',copied:'کاپي شو!',follow:'تعقیب کړئ'},
+ ar:{menu:'القائمة',home:'الرئيسية',work:'مجالات العمل',research:'البحث',blog:'المدونة',courses:'الدورات',activities:'الأنشطة',media:'الإعلام',works:'الأعمال العلمية',contact:'تواصل',share:'مشاركة المقال',copy:'نسخ الرابط',copied:'تم النسخ!',follow:'تابعني'}};
  const nav=document.getElementById('siteNav'),menu=nav.querySelector('.unified-menu'),links=nav.querySelector('.unified-links');
  const supported=['en','fa','ps','ar'];
  const pathParts=location.pathname.split('/').filter(Boolean);
@@ -24,7 +24,13 @@
    ps:['عزیزالله حفیظ — څېړونکی او د پوهنتون استاد','د عزیزالله حفیظ رسمي وېبپاڼه؛ د ادیانو څېړونکی، د پوهنتون استاد، د علمي څېړنو مدیر او لیکوال په هرات، افغانستان کې.'],
    ar:['عزيز الله حفيظ — باحث وأستاذ جامعي','الموقع الرسمي لعزيز الله حفيظ؛ باحث في مقارنة الأديان، وأستاذ جامعي، ومدير للبحث العلمي وكاتب في هرات، أفغانستان.']
   },
-  'blog.html':{
+  'publications.html':{
+   en:['Academic publications — Azizullah Hafeez','Journal articles, published conference papers and conference presentations by Azizullah Hafeez.'],
+   fa:['آثار علمی — عزیزالله حفیظ','مقالات مجلات علمی، مقالات منتشرشده در مجموعه\u200cمقالات همایش\u200cها و ارائه\u200cهای کنفرانسی عزیزالله حفیظ.'],
+   ps:['علمي آثار — عزیزالله حفیظ','د عزیزالله حفیظ په علمي مجلو او کنفرانسي ټولګو کې خپرې شوې مقالې او وړاندې\u200cکونې.'],
+   ar:['الأعمال العلمية — عزيز الله حفيظ','الأبحاث المنشورة في المجلات العلمية ووقائع المؤتمرات والعروض العلمية لعزيز الله حفيظ.']
+ },
+ 'blog.html':{
    en:['Articles & Essays — Azizullah Hafeez','Articles and essays by Azizullah Hafeez on religion, society, research, artificial intelligence, history, and human development.'],
    fa:['مقالات و یادداشت‌ها — عزیزالله حفیظ','مقالات و یادداشت‌های عزیزالله حفیظ دربارهٔ دین، جامعه، پژوهش، هوش مصنوعی، تاریخ و رشد انسانی.'],
    ps:['مقالې او لیکنې — عزیزالله حفیظ','د عزیزالله حفیظ مقالې او لیکنې د دین، ټولنې، څېړنې، مصنوعي ځیرکتیا، تاریخ او انساني ودې په اړه.'],

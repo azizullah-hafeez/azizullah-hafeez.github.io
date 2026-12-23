@@ -97,4 +97,15 @@ for language in ('fa','en','ps','ar'):
  pairs=re.findall(r'<p class="youth-[^"]+">([^<]*)</p>|<h2[^>]*class="youth-heading"[^>]*><span[^>]*>\d+</span>([^<]*)</h2>',panel)
  actual=[unescape(first or second) for first,second in pairs]
  assert actual==expected,(language,'source text changed')
+
+for language in ('en','fa','ps','ar'):
+ publication_page=(root/language/'publications.html').read_text()
+ publication_tags=Tags(publication_page).tags
+ assert {a['data-pub-lang'] for _,a in publication_tags if 'data-pub-lang' in a}=={'en','fa','ps','ar'},language
+ assert publication_page.count('class="pub-entry"')>=4,language
+ assert 'href="publications.html" data-site-label="works"' in publication_page,language
+ assert '/'+language+'/publications.html' in (root/'sitemap.xml').read_text(),language
+assert home.count('class="work"')==3
+assert 'class="all-publications" href="publications.html"' in home
+
 print('Validated',count,'pages.')

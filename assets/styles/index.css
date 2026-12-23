@@ -28,3 +28,12 @@
 @media(max-width:600px){#research{padding-block:3rem}#research .research-grid{grid-template-columns:1fr}#research .topic{padding:1.15rem}}
 
 @media(max-width:600px){#work{padding-block:3rem}#work .pillar{padding:1.15rem}}
+
+/* Three featured publications; the full bibliography lives on its own page. */
+.featured-works{grid-template-columns:repeat(3,minmax(0,1fr))}
+#publications .featured-works .work{display:block;padding:1.3rem 1.1rem;border:0;border-bottom:1px solid #cfc5b2;border-inline-end:1px solid #cfc5b2}
+#publications .featured-works .work:last-child{border-inline-end:0}
+#publications .featured-works .work .year{display:block;margin-bottom:.65rem}
+.all-publications{display:inline-block;margin-top:1.25rem;padding:.65rem 1rem;border:1px solid #8b6b2f;color:#6d501a;text-decoration:none;font-weight:750}
+.all-publications:hover{text-decoration:underline}
+@media(max-width:780px){.featured-works{grid-template-columns:1fr}#publications .featured-works .work{border-inline-end:0;padding-inline:0}}

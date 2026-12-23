@@ -1,0 +1,28 @@
+/* Static language panels are visible even before the scripts load. */
+[data-pub-lang]{display:none}
+html[lang="en"] [data-pub-lang="en"],html[lang="fa"] [data-pub-lang="fa"],html[lang="ps"] [data-pub-lang="ps"],html[lang="ar"] [data-pub-lang="ar"]{display:block}
+.publications-page .pub-hero{padding-block:clamp(2.8rem,6vw,4.5rem)}
+.publications-page .pub-hero h1{font-size:clamp(2.4rem,5vw,4.1rem);line-height:1.2;letter-spacing:-.025em}
+.publications-page .pub-hero p{max-width:750px;margin-block:.8rem 1.2rem}
+.pub-hero-links{display:flex;flex-wrap:wrap;gap:.65rem;margin-top:1.4rem}
+.pub-hero-links a{padding:.65rem .9rem;border:1px solid #f0c86b55;color:#f0c86b;text-decoration:none;font-size:.9rem;font-weight:700}
+.pub-hero-links a:hover{background:#ffffff0e}
+.publications-page .pub-main{padding-block:2.5rem 5rem}
+.pub-jump{display:flex;flex-wrap:wrap;gap:.65rem;margin-bottom:2.5rem}
+.pub-jump a{padding:.55rem .95rem;border:1px solid #bcae92;color:#10283a;text-decoration:none;font-size:.9rem;font-weight:700}
+.pub-jump a:hover{background:#e9e1ce}
+.pub-section{margin-block:0 2.8rem;scroll-margin-top:1rem}
+.pub-section h2{font:600 clamp(1.35rem,2.5vw,1.9rem)/1.4 Georgia,serif;margin:0 0 .9rem;border-inline-start:4px solid #c99a3d;padding-inline-start:.75rem}
+html[dir="rtl"] .pub-section h2{font-family:inherit}
+.pub-list{border:1px solid #d5cbb7;background:#fff}
+.pub-entry{display:grid;grid-template-columns:5.25rem minmax(0,1fr);gap:.95rem;padding:1.1rem 1.4rem;border-bottom:1px solid #e2dacb}
+.pub-entry:has(>div:first-child){grid-template-columns:minmax(0,1fr)}
+.pub-entry:last-child{border-bottom:none}
+.pub-year{color:#866321;font-weight:700;font-size:.9rem;padding-top:.15rem}
+.pub-entry h3{font-size:1.06rem;line-height:1.55;margin:0 0 .35rem;font-weight:750;overflow-wrap:anywhere}
+.pub-citation,.pub-note{color:#42535e;line-height:1.65;margin:0 0 .35rem;font-size:.94rem;overflow-wrap:anywhere}
+.pub-note{color:#66747a;font-size:.87rem}
+.pub-links{display:flex;align-items:baseline;gap:.45rem 1rem;flex-wrap:wrap}
+.pub-link{font-weight:750;color:#7a581c;text-decoration:underline;text-underline-offset:3px;font-size:.88rem}
+.pub-doi{font-size:.77rem;color:#5b686f;overflow-wrap:anywhere;unicode-bidi:isolate}
+@media(max-width:600px){.publications-page .pub-main{padding-block:1.5rem 3rem}.pub-jump{gap:.4rem;margin-bottom:1.8rem}.pub-jump a{font-size:.82rem;padding:.4rem .65rem}.pub-entry{grid-template-columns:minmax(0,1fr);gap:.15rem;padding:1rem}.pub-year{font-size:.8rem}.pub-section{margin-bottom:2rem}.pub-entry h3{font-size:1rem}}
