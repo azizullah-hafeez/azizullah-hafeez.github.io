@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" role="img" aria-labelledby="title desc">
+<title id="title">A safe space to talk</title><desc id="desc">Two abstract figures face each other beneath a glowing arch, with speech bubbles and a bridge of trust.</desc>
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#102a3a"/><stop offset="1" stop-color="#286c69"/></linearGradient><linearGradient id="gold" x2="1" y2="1"><stop stop-color="#e7c383"/><stop offset="1" stop-color="#ad7846"/></linearGradient><radialGradient id="light"><stop stop-color="#f9d88b" stop-opacity=".45"/><stop offset="1" stop-color="#f9d88b" stop-opacity="0"/></radialGradient></defs>
+<rect width="1200" height="600" fill="url(#bg)"/><circle cx="600" cy="270" r="350" fill="url(#light)"/>
+<g fill="none" stroke="#85aba4" stroke-width="2" opacity=".18"><circle cx="600" cy="300" r="230"/><circle cx="600" cy="300" r="280"/><circle cx="600" cy="300" r="330"/></g>
+<path d="M370 510V255a230 230 0 0 1 460 0v255" fill="#132f3b" stroke="url(#gold)" stroke-width="7"/>
+<path d="M95 500h1010" stroke="#a1b5aa" stroke-width="3" opacity=".5"/>
+<g transform="translate(360 270)"><circle cx="65" cy="42" r="42" fill="#f1d7ac"/><path d="M15 195v-60q0-54 50-54t50 54v60" fill="#e5bd77"/><path d="M65 115v80" stroke="#a77647" stroke-width="3" opacity=".4"/></g>
+<g transform="translate(733 325)"><circle cx="42" cy="34" r="33" fill="#f1d7ac"/><path d="M2 140v-44q0-40 40-40t40 40v44" fill="#9ac7b9"/><path d="M42 86v54" stroke="#527b76" stroke-width="3" opacity=".5"/></g>
+<path d="M475 450Q600 345 725 450" fill="none" stroke="#e7be76" stroke-width="7" stroke-linecap="round"/>
+<g fill="#f1e2c0"><path d="M465 135h132q18 0 18 18v55q0 18-18 18h-66l-27 30v-30h-39q-18 0-18-18v-55q0-18 18-18Z"/><path d="M651 197h107q18 0 18 18v37q0 18-18 18h-15v23l-27-23h-65q-18 0-18-18v-37q0-18 18-18Z" opacity=".92"/></g>
+<g fill="#618681"><circle cx="493" cy="180" r="6"/><circle cx="531" cy="180" r="6"/><circle cx="569" cy="180" r="6"/><circle cx="662" cy="233" r="5"/><circle cx="704" cy="233" r="5"/><circle cx="746" cy="233" r="5"/></g>
+<g stroke="#eac984" opacity=".54" stroke-width="3" stroke-linecap="round"><path d="M600 75v-20M560 83l-11-17M640 83l11-17"/></g>
+</svg>
