@@ -7,7 +7,7 @@ import json
 ROOT = Path(__file__).resolve().parents[1]
 CONTENT = ROOT / 'content' / 'how-young-people-think'
 TARGET = ROOT / 'templates' / 'pages' / 'article-how-young-people-think.html'
-URL = 'https://azizullah-hafeez.github.io/article-how-young-people-think.html'
+URL = 'https://azhafeez.com/article-how-young-people-think.html'
 SOURCE = 'https://www.facebook.com/share/p/1Ceg67PpdZ/'
 DATE = '2026-12-06'
 

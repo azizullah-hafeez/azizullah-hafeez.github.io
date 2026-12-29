@@ -10,7 +10,7 @@ import re
 ROOT = Path(__file__).resolve().parents[1]
 CONTENT = ROOT / 'content' / 'make-your-own-opportunity'
 TARGET = ROOT / 'templates' / 'pages' / 'article-make-your-own-opportunity.html'
-URL = 'https://azizullah-hafeez.github.io/article-make-your-own-opportunity.html'
+URL = 'https://azhafeez.com/article-make-your-own-opportunity.html'
 SOURCE_URL = 'https://www.facebook.com/share/p/1dhXvXhHKh/'
 DATE = '2026-12-04'
 

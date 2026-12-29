@@ -4,7 +4,7 @@ from pathlib import Path
 import re, hashlib, json, subprocess, sys
 from html import escape, unescape
 ROOT=Path(__file__).resolve().parents[1]
-BASE='https://azizullah-hafeez.github.io'
+BASE='https://azhafeez.com'
 LANGS=('en','fa','ps','ar')
 RTL={'fa','ps','ar'}
 
@@ -231,7 +231,7 @@ if managed_posts:
 article_index={'article-'+post['id']+'.html':post for post in existing}
 
 for source in sources:
- text=expand(source.read_text())
+ text=expand(source.read_text()).replace('https://azizullah-hafeez.github.io',BASE)
  if 'data-lang-init' not in text:
   text=text.replace('<head>',f'<head>\n{lang_init}',1)
  if source.name=='blog.html':
@@ -245,6 +245,13 @@ for source in sources:
   folder=ROOT/lang;folder.mkdir(exist_ok=True)
   (folder/source.name).write_text(decorate(text,source.name,lang))
 
+# Keep legacy standalone pages on the new canonical domain as well.
+for folder in (ROOT, *(ROOT/lang for lang in LANGS)):
+ for page in folder.glob('*.html'):
+  raw=page.read_bytes()
+  migrated=raw.replace(b'https://azizullah-hafeez.github.io',BASE.encode())
+  if raw!=migrated: page.write_bytes(migrated)
+
 base_urls=[
  ('','2026-12-23','monthly','1.0'),('publications.html','2026-12-23','monthly','0.9'),('contact.html','2026-12-23','monthly','0.8'),('blog.html',None,'weekly','0.9'),
  ('activities.html','2026-12-20',None,None),('media.html','2026-09-05',None,None),
@@ -255,8 +262,12 @@ base_urls=[
  ('activity-imsic-2026-comparative-religion.html','2026-11-12','monthly','0.9'),
  ('activity-bayqara-conference-2026.html','2026-12-20','monthly','0.8')]
 articles=[]
-for source in sources:
- if not source.name.startswith('article-'): continue
+article_sources={source.name:source for source in sources if source.name.startswith('article-')}
+# Include separately published articles only when every language variant exists.
+for page in ROOT.glob('article-*.html'):
+ if all((ROOT/lang/page.name).is_file() for lang in LANGS):
+  article_sources.setdefault(page.name,page)
+for source in sorted(article_sources.values()):
  raw=source.read_text()
  date=re.search(r'<meta property="article:published_time" content="([0-9-]+)"',raw)
  if not date: date=re.search(r'<div class="meta">([0-9-]+)',raw)
