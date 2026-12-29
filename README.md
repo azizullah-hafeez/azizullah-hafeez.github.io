@@ -1,6 +1,6 @@
 # Azizullah Hafeez — multilingual website
 
-The live site remains on GitHub Pages with its existing public URLs.
+The live site is [azhafeez.com](https://azhafeez.com/), hosted on GitHub Pages. Existing `azizullah-hafeez.github.io` URLs redirect to the corresponding pages on the custom domain. Keep the `CNAME` file, the canonical origin in `scripts/build.py`, and the sitemap URL in `robots.txt` aligned.
 
 ## One edit, all pages
 
