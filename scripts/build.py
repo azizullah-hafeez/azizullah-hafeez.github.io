@@ -206,8 +206,6 @@ def decorate(text,filename,lang=None):
  text,canonical=set_canonical_and_alternates(text,filename,lang)
  text=patch_jsonld(text,canonical,lang)
  text=add_generated_schema(text,filename,canonical,lang)
- if 'fonts.css' in text and 'rel="preconnect" href="https://fonts.googleapis.com"' not in text:
-  text=text.replace('</head>','<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n</head>',1)
  return text
 
 subprocess.check_call([sys.executable,str(ROOT/'scripts/render_opportunity_article.py')],cwd=ROOT)
