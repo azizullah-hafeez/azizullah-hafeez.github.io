@@ -86,7 +86,9 @@ def main():
   ids=[a['id'] for _,a in doc.tags if a.get('id')]
   check('unique_ids',len(ids)==len(set(ids)),name)
   skip=[a for a in doc.attrs('a') if set((a.get('class') or '').split()) & {'site-skip','skip','preview-skip'}]
-  check('landmarks',len(doc.main)==1 and len(skip)==1 and skip[0].get('href','').startswith('#') and skip[0]['href'][1:] in ids,name)
+  skip_path=urlsplit(skip[0].get('href','')) if len(skip)==1 else urlsplit('')
+  target_path='/' if name=='index.html' else '/'+name
+  check('landmarks',len(doc.main)==1 and len(skip)==1 and skip_path.path==target_path and skip_path.fragment in ids,name)
   themes=[a.get('content') for a in doc.attrs('meta') if a.get('name')=='theme-color']
   check('theme_metadata',themes==['#ffffff'],name)
   for img in doc.attrs('img'):

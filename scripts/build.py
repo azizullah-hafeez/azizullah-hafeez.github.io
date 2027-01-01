@@ -200,21 +200,28 @@ def add_generated_schema(text,filename,canonical,lang):
   script='<script type="application/ld+json" data-generated-seo="breadcrumb">'+json.dumps(breadcrumb,ensure_ascii=False,separators=(',',':'))+'</script>'
  return text.replace('</head>',script+'\n</head>',1)
 
-def editorial_accessibility(text):
+def editorial_accessibility(text, filename, lang=None):
  # The shared content skip appears in the HTML on every public page (including
  # legacy standalone pages), and the target is always a real main landmark.
  m=re.search(r'<main\b([^>]*)>',text,re.I)
  if m:
   id_match=re.search(r'\bid=["\']([^"\']+)["\']',m[1])
   target=id_match[1] if id_match else 'main'
+  # The shared base href points to the site root; a plain fragment would open
+  # the homepage from every inner page. Resolve against the current route.
+  route=('/'+lang+'/' if lang else '/')+filename
+  if filename=='index.html' and not lang: route='/'
+  skip_href=escape(route+'#'+target,quote=True)
   if not id_match:
    if re.search(r'\bid=["\']main["\']',text): raise ValueError('Duplicate main landmark target')
    text=text[:m.start()]+'<main id="main"'+m[1]+'>'+text[m.end():]
   if not re.search(r'<a\b[^>]*class=["\'][^"\']*\b(?:preview-skip|site-skip|skip)\b',text,re.I):
-   skip=('<a class="site-skip" href="#'+escape(target,quote=True)+'">'
+   skip=('<a class="site-skip" href="'+skip_href+'">'
          '<span lang="en">Skip to content</span><span lang="fa">رفتن به متن اصلی</span>'
          '<span lang="ps">اصلي منځپانګې ته تلل</span><span lang="ar">انتقل إلى المحتوى</span></a>')
    text=re.sub(r'(<body\b[^>]*>)',lambda x:x[1]+skip,text,count=1,flags=re.I)
+  else:
+   text=re.sub(r'(<a\b[^>]*class=["\'][^"\']*\b(?:preview-skip|site-skip|skip)\b[^"\']*["\'][^>]*\bhref=)["\'][^"\']*["\']',lambda x:x[1]+'"'+skip_href+'"',text,count=1,flags=re.I)
  # Set explicit source direction where legacy/default language pages did not.
  html_tag=re.search(r'<html\b([^>]*)>',text,re.I)
  if html_tag and not re.search(r'\bdir=["\']',html_tag[1]):
@@ -230,7 +237,7 @@ def decorate(text,filename,lang=None):
  text,canonical=set_canonical_and_alternates(text,filename,lang)
  text=patch_jsonld(text,canonical,lang)
  text=add_generated_schema(text,filename,canonical,lang)
- return editorial_accessibility(text)
+ return editorial_accessibility(text,filename,lang)
 
 subprocess.check_call([sys.executable,str(ROOT/'scripts/render_opportunity_article.py')],cwd=ROOT)
 subprocess.check_call([sys.executable,str(ROOT/'scripts/render_youth_minds_article.py')],cwd=ROOT)
@@ -272,7 +279,7 @@ for folder in (ROOT, *(ROOT/lang for lang in LANGS)):
  for page in folder.glob('*.html'):
   raw=page.read_bytes()
   migrated=raw.decode('utf-8').replace('https://azizullah-hafeez.github.io',BASE)
-  migrated=editorial_accessibility(migrated)
+  migrated=editorial_accessibility(migrated,page.name,None if folder==ROOT else folder.name)
   migrated=re.sub(r'(src|href)="((?:assets/[^"?]+\.(?:css|js)|fonts\.css|posts\.js))(?:\?[^"]*)?"',version,migrated)
   if raw!=migrated.encode('utf-8'):page.write_text(migrated)
 
