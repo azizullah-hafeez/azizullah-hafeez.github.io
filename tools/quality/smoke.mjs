@@ -12,7 +12,7 @@ const output = fileURLToPath(new URL('./browser-artifacts/', import.meta.url));
 await mkdir(output, { recursive: true });
 const languages = ['fa', 'ps', 'ar', 'en'];
 const views = [{ width: 390, height: 844 }, { width: 768, height: 1024 }, { width: 1440, height: 900 }];
-const routes = ['', 'publications.html', 'article-becoming-a-writer.html'];
+const routes = ['', 'publications.html', 'article-learning-how-to-learn.html'];
 const results = [];
 let browser;
 try {
