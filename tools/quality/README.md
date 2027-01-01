@@ -52,3 +52,14 @@ Before a substantial change, confirm a backup reference, separate branch, clean 
 
 ### Revised editorial pilot check
 The owner-selected Sandala / Ingrid Mattson / Abdul Karim Bakkar direction is reflected in four sample pages: home, publications, blog and the learning article. The blog has six overlapping content paths derived from English category metadata, localized into four languages, without changing publication titles, original article categories, or URLs. Run `node tools/quality/check-blog-topics.mjs` to verify category coverage and reset against the current index (isolated logic test, not a browser test). The browser smoke script now covers 48 views (4 locales × 4 pages × 3 viewports). Before merging, visually review the entire homepage to the footer and try each post filter on phone and desktop.
+
+## Whole-site regression audit
+After the owner accepted the editorial direction, the shared site stylesheet now covers all public content pages, while approved pilot templates retain their specific layouts. The build supplies a localized skip-to-main link, explicit direction and white browser theme, and cache-versioned assets for legacy standalone routes. Six previously embedded images are preserved byte-for-byte as separate cached assets with intrinsic dimensions. 
+Run:
+```sh
+python3 scripts/build.py
+python3 scripts/check.py
+python3 tools/quality/check-full-site.py --baseline <locally-available-prior-ref> --json /tmp/site-qa.json
+node tools/quality/check-blog-topics.mjs
+```
+Use a Git ref before the change to verify protected text, academic titles, canonical/hreflang, structured data, form endpoints and inputs, critical files and external origins are unchanged. Omit the baseline option for routine checks without a prior ref. Static audit and real loopback HTTP response tests are not browser visual/interaction testing. Test on installed browsers and record the viewport, locale, visual issues, keyboard movement, filters, and no unintended external requests; do not submit contact/registration requests. Never publish without the owner's final approval.

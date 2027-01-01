@@ -200,13 +200,37 @@ def add_generated_schema(text,filename,canonical,lang):
   script='<script type="application/ld+json" data-generated-seo="breadcrumb">'+json.dumps(breadcrumb,ensure_ascii=False,separators=(',',':'))+'</script>'
  return text.replace('</head>',script+'\n</head>',1)
 
+def editorial_accessibility(text):
+ # The shared content skip appears in the HTML on every public page (including
+ # legacy standalone pages), and the target is always a real main landmark.
+ m=re.search(r'<main\b([^>]*)>',text,re.I)
+ if m:
+  id_match=re.search(r'\bid=["\']([^"\']+)["\']',m[1])
+  target=id_match[1] if id_match else 'main'
+  if not id_match:
+   if re.search(r'\bid=["\']main["\']',text): raise ValueError('Duplicate main landmark target')
+   text=text[:m.start()]+'<main id="main"'+m[1]+'>'+text[m.end():]
+  if not re.search(r'<a\b[^>]*class=["\'][^"\']*\b(?:preview-skip|site-skip|skip)\b',text,re.I):
+   skip=('<a class="site-skip" href="#'+escape(target,quote=True)+'">'
+         '<span lang="en">Skip to content</span><span lang="fa">رفتن به متن اصلی</span>'
+         '<span lang="ps">اصلي منځپانګې ته تلل</span><span lang="ar">انتقل إلى المحتوى</span></a>')
+   text=re.sub(r'(<body\b[^>]*>)',lambda x:x[1]+skip,text,count=1,flags=re.I)
+ # Set explicit source direction where legacy/default language pages did not.
+ html_tag=re.search(r'<html\b([^>]*)>',text,re.I)
+ if html_tag and not re.search(r'\bdir=["\']',html_tag[1]):
+  lang_match=re.search(r'\blang=["\']([^"\']+)["\']',html_tag[1])
+  lang=lang_match[1] if lang_match else 'en'
+  direction='rtl' if lang in RTL else 'ltr'
+  text=text[:html_tag.start()]+'<html'+html_tag[1]+' dir="'+direction+'">'+text[html_tag.end():]
+ return set_meta(text,'theme-color','#ffffff')
+
 def decorate(text,filename,lang=None):
  text=set_html_language(text,lang)
  text=localized_seo(text,filename,lang)
  text,canonical=set_canonical_and_alternates(text,filename,lang)
  text=patch_jsonld(text,canonical,lang)
  text=add_generated_schema(text,filename,canonical,lang)
- return text
+ return editorial_accessibility(text)
 
 subprocess.check_call([sys.executable,str(ROOT/'scripts/render_opportunity_article.py')],cwd=ROOT)
 subprocess.check_call([sys.executable,str(ROOT/'scripts/render_youth_minds_article.py')],cwd=ROOT)
@@ -247,8 +271,10 @@ for source in sources:
 for folder in (ROOT, *(ROOT/lang for lang in LANGS)):
  for page in folder.glob('*.html'):
   raw=page.read_bytes()
-  migrated=raw.replace(b'https://azizullah-hafeez.github.io',BASE.encode())
-  if raw!=migrated: page.write_bytes(migrated)
+  migrated=raw.decode('utf-8').replace('https://azizullah-hafeez.github.io',BASE)
+  migrated=editorial_accessibility(migrated)
+  migrated=re.sub(r'(src|href)="((?:assets/[^"?]+\.(?:css|js)|fonts\.css|posts\.js))(?:\?[^"]*)?"',version,migrated)
+  if raw!=migrated.encode('utf-8'):page.write_text(migrated)
 
 base_urls=[
  ('','2026-12-23','monthly','1.0'),('publications.html','2026-12-23','monthly','0.9'),('contact.html','2026-12-23','monthly','0.8'),('blog.html',None,'weekly','0.9'),

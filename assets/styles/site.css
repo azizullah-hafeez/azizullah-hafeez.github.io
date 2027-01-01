@@ -121,3 +121,181 @@ body>.top,body>header:has(.hero),body>.hero{background-color:#081724;background-
  *,*::before,*::after{animation:none!important;transition:none!important}
  :where(.card,.pillar,.feature,.topic,.video,.media-card,.btn,.yt,a.status,.media-card img,.watch img):hover{transform:none}
 }
+
+/* 2027 heritage editorial theme — full-site companion to the approved four-page pilot.
+   Kept narrowly scoped so bespoke editorial examples and scientific figures retain
+   their intended content/contrast. No external assets, tracking or runtime dependency. */
+:root {
+  --heritage-ink:#10283a;
+  --heritage-muted:#42535e;
+  --heritage-gold:#c99a3d;
+  --heritage-ochre:#d7ad56;
+  --heritage-gold-text:#6d501a;
+  --heritage-white:#fff;
+  --heritage-ivory:#fffaf0;
+  --heritage-parchment:#efdaa9;
+  --heritage-line:#d8cebb;
+  --heritage-pattern:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='88' viewBox='0 0 88 88'%3E%3Cg fill='none' stroke='%238b6121' stroke-opacity='.11' stroke-width='.65'%3E%3Cpath d='M44 6l10 28 28 10-28 10-10 28-10-28L6 44l28-10zM17 17h54v54H17zM44 0v6m0 76v6M0 44h6m76 0h6'/%3E%3Cpath d='M0 0l17 17M88 0L71 17M0 88l17-17m71 17L71 71'/%3E%3C/g%3E%3C/svg%3E");
+}
+.site-skip {
+  position:fixed;inset-block-start:.5rem;inset-inline-start:1rem;transform:translateY(-180%);
+  z-index:1200;padding:.75rem 1rem;border:2px solid #10283a;border-radius:3px;
+  background:#fff;color:#10283a;font-weight:700;text-decoration:none;
+}
+.site-skip:focus {transform:none;outline:3px solid #a77520;outline-offset:2px;}
+.site-skip span {display:none;}
+html[lang=en] .site-skip [lang=en],html[lang=fa] .site-skip [lang=fa],
+html[lang=ps] .site-skip [lang=ps],html[lang=ar] .site-skip [lang=ar] {display:inline;}
+html:has(body:not(:is(.editorial-home,.editorial-publications,.editorial-reading,.editorial-blog))) {--site-nav-height:104px;}
+body:not(:is(.editorial-home,.editorial-publications,.editorial-reading,.editorial-blog)) {background:var(--heritage-white);color:var(--heritage-ink);}
+body:not(:is(.editorial-home,.editorial-publications,.editorial-reading,.editorial-blog)) #siteNav.unified-nav {
+  display:grid;grid-template-columns:minmax(210px,.75fr) minmax(0,2fr);
+  grid-template-areas:"brand langs" "brand links";align-items:center;gap:0 20px;
+  min-height:104px;padding:9px max(24px,calc((100vw - 1260px)/2));
+  background:#fff;color:var(--heritage-ink);border-block-end:1px solid #e4ded2;
+  box-shadow:0 2px 12px #08172409;backdrop-filter:none;-webkit-backdrop-filter:none;
+}
+body:not(:is(.editorial-home,.editorial-publications,.editorial-reading,.editorial-blog)) #siteNav.unified-nav.nav-compact {
+  background:#fff;padding-block:9px;box-shadow:0 3px 14px #08172412;
+}
+body:not(:is(.editorial-home,.editorial-publications,.editorial-reading,.editorial-blog)) #siteNav .unified-brand {
+  grid-area:brand;display:inline-flex;align-items:center;gap:.75rem;color:var(--heritage-ink);
+  font:600 20px/1.15 Georgia,"Times New Roman",serif;letter-spacing:.11em;
+}
+body:not(:is(.editorial-home,.editorial-publications,.editorial-reading,.editorial-blog)) #siteNav .unified-brand::before {
+  content:"";display:block;flex:0 0 17px;aspect-ratio:1;border:2px solid #a77520;
+  transform:rotate(45deg);background:#edd4a0;box-shadow:inset 0 0 0 3px #fff;
+}
+body:not(:is(.editorial-home,.editorial-publications,.editorial-reading,.editorial-blog)) #siteNav .unified-langs {
+  grid-area:langs;justify-self:end;display:flex;border:0;padding:0;border-radius:0;background:none;gap:2px;
+}
+body:not(:is(.editorial-home,.editorial-publications,.editorial-reading,.editorial-blog)) #siteNav .unified-langs button {
+  color:#4b565c;border-radius:0;border:0;border-block-end:2px solid transparent;min-height:36px;min-width:40px;font-size:.88rem;
+}
+body:not(:is(.editorial-home,.editorial-publications,.editorial-reading,.editorial-blog)) #siteNav .unified-langs button.active {
+  color:#081724;background:#f4e8ce;border-block-end-color:#a77520;
+}
+body:not(:is(.editorial-home,.editorial-publications,.editorial-reading,.editorial-blog)) #siteNav .unified-links {
+  grid-area:links;justify-content:flex-end;gap:clamp(11px,1.7vw,25px);
+}
+body:not(:is(.editorial-home,.editorial-publications,.editorial-reading,.editorial-blog)) #siteNav .unified-links a {
+  color:#172d3a;min-height:44px;display:inline-flex;align-items:center;font-size:1rem;line-height:1.5;
+}
+body:not(:is(.editorial-home,.editorial-publications,.editorial-reading,.editorial-blog)) #siteNav .unified-links a:hover,
+body:not(:is(.editorial-home,.editorial-publications,.editorial-reading,.editorial-blog)) #siteNav .unified-links a[aria-current]{color:#825d1a;}
+body:not(:is(.editorial-home,.editorial-publications,.editorial-reading,.editorial-blog)) #siteNav .unified-links a::after {background:#a77520;}
+body:not(:is(.editorial-home,.editorial-publications,.editorial-reading,.editorial-blog)) #siteNav .unified-menu {
+  display:none;color:#081724;border:1px solid #c9bfae;min-width:44px;min-height:44px;
+}
+body:not(:is(.editorial-home,.editorial-publications,.editorial-reading,.editorial-blog)) #siteNav :is(a,button):focus-visible {outline-color:#785816;}
+@media(max-width:1150px) {
+ html:has(body:not(:is(.editorial-home,.editorial-publications,.editorial-reading,.editorial-blog))) {--site-nav-height:72px;}
+ body:not(:is(.editorial-home,.editorial-publications,.editorial-reading,.editorial-blog)) #siteNav.unified-nav {
+  min-height:72px;display:flex;flex-wrap:wrap;padding:8px 18px;gap:6px 14px;
+ }
+ body:not(:is(.editorial-home,.editorial-publications,.editorial-reading,.editorial-blog)) #siteNav .unified-brand {font-size:17px;margin-inline-end:auto;}
+ body:not(:is(.editorial-home,.editorial-publications,.editorial-reading,.editorial-blog)) #siteNav .unified-menu {display:inline-flex;align-items:center;justify-content:center;}
+ body:not(:is(.editorial-home,.editorial-publications,.editorial-reading,.editorial-blog)) #siteNav .unified-links {
+  display:none;order:4;flex-basis:100%;justify-content:flex-start;gap:4px 1rem;padding-block:.6rem;
+ }
+ body:not(:is(.editorial-home,.editorial-publications,.editorial-reading,.editorial-blog)) #siteNav .unified-links.open {display:flex;}
+}
+@media(max-width:600px) {
+ html:has(body:not(:is(.editorial-home,.editorial-publications,.editorial-reading,.editorial-blog))) {--site-nav-height:112px;}
+ body:not(:is(.editorial-home,.editorial-publications,.editorial-reading,.editorial-blog)) #siteNav.unified-nav {
+   display:flex;flex-wrap:wrap;min-height:112px;padding:8px 14px;gap:5px 10px;
+ }
+ body:not(:is(.editorial-home,.editorial-publications,.editorial-reading,.editorial-blog)) #siteNav .unified-brand {font-size:15px;letter-spacing:.075em;}
+ body:not(:is(.editorial-home,.editorial-publications,.editorial-reading,.editorial-blog)) #siteNav .unified-brand::before {flex-basis:13px;}
+ body:not(:is(.editorial-home,.editorial-publications,.editorial-reading,.editorial-blog)) #siteNav .unified-langs {display:flex;order:3;flex-basis:100%;justify-content:center;}
+ body:not(:is(.editorial-home,.editorial-publications,.editorial-reading,.editorial-blog)) #siteNav .unified-langs button {flex:1;min-height:42px;}
+}
+/* Give non-pilot page introductions the same warm publishing masthead. */
+body:not(:is(.editorial-home,.editorial-publications,.editorial-reading,.editorial-blog))>header {background:#fff;color:var(--heritage-ink);}
+body:not(:is(.editorial-home,.editorial-publications,.editorial-reading,.editorial-blog))>header:has(>.hero,>.event-hero),
+body:not(:is(.editorial-home,.editorial-publications,.editorial-reading,.editorial-blog))>section.hero,
+body:not(:is(.editorial-home,.editorial-publications,.editorial-reading,.editorial-blog))>.hero {
+ background-color:var(--heritage-parchment);background-image:var(--heritage-pattern),linear-gradient(112deg,#f3e6ca,#e9c981);
+ background-repeat:repeat,no-repeat;color:var(--heritage-ink);
+}
+body:not(:is(.editorial-home,.editorial-publications,.editorial-reading,.editorial-blog)) :is(header>.hero,header>.event-hero,section.hero,body>.hero) .site-ambient {display:none;}
+body:not(:is(.editorial-home,.editorial-publications,.editorial-reading,.editorial-blog)) :is(header>.hero,header>.event-hero,section.hero) {
+ color:var(--heritage-ink);padding-block:clamp(2.15rem,5vw,3.6rem);
+}
+body:not(:is(.editorial-home,.editorial-publications,.editorial-reading,.editorial-blog)) :is(header>.hero,header>.event-hero,section.hero) :is(h1,h2,p,.intro) {color:var(--heritage-ink);}
+body:not(:is(.editorial-home,.editorial-publications,.editorial-reading,.editorial-blog)) :is(header>.hero,header>.event-hero,section.hero) :is(.eyebrow,h1 em,h1 span) {color:var(--heritage-gold-text);text-shadow:none;}
+body:not(:is(.editorial-home,.editorial-publications,.editorial-reading,.editorial-blog)) :is(header>.hero,header>.event-hero,section.hero) :is(.hero-links a,.btn,.open-slides) {
+ background:#fff7e6;color:#10283a;border-color:#826626;border-radius:0;
+}
+body:not(:is(.editorial-home,.editorial-publications,.editorial-reading,.editorial-blog)) :is(header>.hero,header>.event-hero,section.hero) a:focus-visible {outline-color:#6d501a;}
+/* Directories, list panels, and forms: retain native functionality and local state. */
+body:not(:is(.editorial-home,.editorial-publications,.editorial-reading,.editorial-blog)) :is(main.main,main.wrap) {padding-block:2.4rem 4rem;}
+body:not(:is(.editorial-home,.editorial-publications,.editorial-reading,.editorial-blog)) :is(.card,.video,.directory-card) {
+ background:#fff;border:1px solid var(--heritage-line);border-block-start:3px solid var(--heritage-gold);
+ border-radius:0;box-shadow:none;color:var(--heritage-ink);min-width:0;
+}
+body:not(:is(.editorial-home,.editorial-publications,.editorial-reading,.editorial-blog)) :is(.card,.video,.directory-card):hover {
+ box-shadow:0 5px 15px #10283a12;transform:none;
+}
+body:not(:is(.editorial-home,.editorial-publications,.editorial-reading,.editorial-blog)) :is(.card,.video,.directory-card) :is(h2,h3) {color:var(--heritage-ink);line-height:1.55;}
+body:not(:is(.editorial-home,.editorial-publications,.editorial-reading,.editorial-blog)) :is(.card,.directory-card) p {color:var(--heritage-muted);line-height:1.8;}
+body:not(:is(.editorial-home,.editorial-publications,.editorial-reading,.editorial-blog)) :is(.filters button,a.status,.invite-submit) {border-radius:0;min-height:44px;}
+body:not(:is(.editorial-home,.editorial-publications,.editorial-reading,.editorial-blog)) .filters button.active {background:var(--heritage-ochre);color:var(--heritage-ink);border-color:#a77520;}
+body:not(:is(.editorial-home,.editorial-publications,.editorial-reading,.editorial-blog)) :is(a.status,.invite-submit) {background:var(--heritage-ink);color:white;border-color:var(--heritage-ink);}
+body:not(:is(.editorial-home,.editorial-publications,.editorial-reading,.editorial-blog)) :is(.how,.directory-affiliation,.invite form,.step) {background:#faf5e9;border-color:var(--heritage-line);border-radius:0;}
+body:not(:is(.editorial-home,.editorial-publications,.editorial-reading,.editorial-blog)) .invite-grid :is(input,textarea,select) {background:#fff;border-color:#91856e;border-radius:2px;font-size:1rem;}
+body:not(:is(.editorial-home,.editorial-publications,.editorial-reading,.editorial-blog)) .invite h1 {color:var(--heritage-ink);}
+body:not(:is(.editorial-home,.editorial-publications,.editorial-reading,.editorial-blog)) .invite .intro {color:var(--heritage-muted);}
+/* Media is still functional; use white/ivory surroundings, preserve the actual video player. */
+body:not(:is(.editorial-home,.editorial-publications,.editorial-reading,.editorial-blog)) .playlist {
+ background:#f0e4ca;border:1px solid #d8cebb;color:var(--heritage-ink);border-radius:0;
+}
+body:not(:is(.editorial-home,.editorial-publications,.editorial-reading,.editorial-blog)) :is(.playlist-actions,.qarar-current p) {color:var(--heritage-muted);}
+body:not(:is(.editorial-home,.editorial-publications,.editorial-reading,.editorial-blog)) .qarar-current span {color:var(--heritage-gold-text);}
+body:not(:is(.editorial-home,.editorial-publications,.editorial-reading,.editorial-blog)) .qarar-episodes {background:#fff;border:1px solid #cbbb95;border-radius:0;color:var(--heritage-ink);}
+body:not(:is(.editorial-home,.editorial-publications,.editorial-reading,.editorial-blog)) :is(.qarar-episodes h3,.qarar-episode) {color:var(--heritage-ink);}
+body:not(:is(.editorial-home,.editorial-publications,.editorial-reading,.editorial-blog)) :is(.qarar-episodes p,.qarar-episode-body small){color:var(--heritage-muted);}
+body:not(:is(.editorial-home,.editorial-publications,.editorial-reading,.editorial-blog)) .qarar-episode {
+ background:#f9f5ea;border:1px solid transparent;border-radius:0;min-height:44px;
+}
+body:not(:is(.editorial-home,.editorial-publications,.editorial-reading,.editorial-blog)) .qarar-episode:hover,
+body:not(:is(.editorial-home,.editorial-publications,.editorial-reading,.editorial-blog)) .qarar-episode:focus-visible {border-color:#98702e;}
+body:not(:is(.editorial-home,.editorial-publications,.editorial-reading,.editorial-blog)) .qarar-episode[aria-current=true] {background:#e9d3a2;border-color:#98702e;}
+body:not(:is(.editorial-home,.editorial-publications,.editorial-reading,.editorial-blog)) .qarar-episode-number {
+ background:#f0e2c1;color:var(--heritage-gold-text);border-radius:0;
+}
+body:not(:is(.editorial-home,.editorial-publications,.editorial-reading,.editorial-blog)) .qarar-episode[aria-current=true] .qarar-episode-number {background:var(--heritage-ink);color:#fff;}
+/* Reading and activity pages: preserve their illustrations, panels, source and data. */
+body[data-article]:not(.editorial-reading) {background:#fff;color:var(--heritage-ink);}
+body[data-article]:not(.editorial-reading) main:not(.event-main) {padding-block:clamp(2rem,4vw,3.25rem) 4.5rem;}
+body[data-article]:not(.editorial-reading) :is(.back,.source a) {color:var(--heritage-gold-text);}
+body[data-article]:not(.editorial-reading) .back {min-height:44px;display:inline-flex;align-items:center;margin-bottom:1.25rem;}
+body[data-article]:not(.editorial-reading) main :is(h1,.panel>h1) {
+ color:var(--heritage-ink);font-size:clamp(2rem,4.2vw,3rem)!important;line-height:1.35!important;overflow-wrap:anywhere;
+}
+body[data-article]:not(.editorial-reading) main .panel>h2 {scroll-margin-top:calc(var(--site-nav-height) + 12px);line-height:1.45;}
+body[data-article]:not(.editorial-reading) main :is(.meta,.author) {color:var(--heritage-gold-text);line-height:1.6;}
+html[dir=rtl] body[data-article]:not(.editorial-reading) main .meta {letter-spacing:0;text-transform:none;}
+body[data-article]:not(.editorial-reading) main .panel>p {line-height:1.9;}
+body[data-article]:not(.editorial-reading) main :is(.source,.source-note) {color:var(--heritage-muted);}
+body[data-article]:not(.editorial-reading) .global-social-actions {
+ background:#faf5e9;border-block-start:2px solid var(--heritage-gold);padding:1.15rem;
+}
+body[data-article]:not(.editorial-reading) .share-tools a,body[data-article]:not(.editorial-reading) .share-tools button {
+ min-height:44px;border-radius:0;color:var(--heritage-ink);
+}
+body:not(:is(.editorial-home,.editorial-publications,.editorial-reading,.editorial-blog))>footer {
+ background:var(--heritage-parchment);color:var(--heritage-ink);border-block-start:1px solid var(--heritage-ochre);
+}
+body:not(:is(.editorial-home,.editorial-publications,.editorial-reading,.editorial-blog))>footer :is(a,.site-follow__label) {color:var(--heritage-ink);}
+body:not(:is(.editorial-home,.editorial-publications,.editorial-reading,.editorial-blog))>footer .site-follow a {
+ background:#fff8e5;border-color:#a7884a;
+}
+body:not(:is(.editorial-home,.editorial-publications,.editorial-reading,.editorial-blog))>footer .site-follow a:hover {background:#fff;}
+@media(max-width:620px) {
+ body:not(:is(.editorial-home,.editorial-publications,.editorial-reading,.editorial-blog)) :is(main.main,main.wrap) {padding-block:1.55rem 3rem;}
+ body[data-article]:not(.editorial-reading) main:not(.event-main) {padding-block:1.75rem 3.25rem;}
+ body[data-article]:not(.editorial-reading) main :is(h1,.panel>h1) {font-size:clamp(1.75rem,7vw,2.2rem)!important;}
+}
+/* Keep anchor offsets aware of the fixed masthead. */
+main[id],section[id],article[id] {scroll-margin-top:calc(var(--site-nav-height) + 12px);}
