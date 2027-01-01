@@ -49,3 +49,6 @@ The smoke script examines home, publications and a representative article in 4 l
 
 ## Release safety
 Before a substantial change, confirm a backup reference, separate branch, clean baseline. Keep all development artifacts out of deployment. Run existing generated-source validation and record actual before/after UI measurements. No secrets or private information in public repo. Never merge or push main until the owner approves the exact preview; no separate web hosting, paid service, DNS or production config needed.
+
+### Revised editorial pilot check
+The owner-selected Sandala / Ingrid Mattson / Abdul Karim Bakkar direction is reflected in four sample pages: home, publications, blog and the learning article. The blog has six overlapping content paths derived from English category metadata, localized into four languages, without changing publication titles, original article categories, or URLs. Run `node tools/quality/check-blog-topics.mjs` to verify category coverage and reset against the current index (isolated logic test, not a browser test). The browser smoke script now covers 48 views (4 locales × 4 pages × 3 viewports). Before merging, visually review the entire homepage to the footer and try each post filter on phone and desktop.

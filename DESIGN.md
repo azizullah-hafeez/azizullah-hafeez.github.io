@@ -26,3 +26,6 @@ Core Web Vitals targets at 75th percentile when real field data exists: LCP <= 2
 
 ## Design acceptance
 Before merging: 4 language routes and preserved original publication titles; shared component consistency; functioning links and controls; review screenshots before and after; report evidence and unresolved gaps honestly. No production changes, hosting migration, DNS changes, paid dependencies or unapproved publishing.
+
+## Editorial direction — revised pilot for owner review (1 January 2027)
+The owner prefers the warmth and editorial segmentation of Sandala.org; borrow only broad layout ideas (white masthead, welcoming heritage palette, strong visual feature, flat full-width content gateways) with original typography and geometric decoration, never its logo, artwork, wording or store. Draw on Ingrid Mattson for evidence-centered publications and academic activities, and Abdul Karim Bakkar for discoverable topic-based writing. Continue the same palette through the full page: white and ivory reading surfaces, warm parchment and gold feature bands, ink/navy text and accents rather than large old-style navy blocks. Preserve the existing site infrastructure, four languages and authentic works. The preview is not authorization to publish.
