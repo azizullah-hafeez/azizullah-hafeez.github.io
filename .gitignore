@@ -1,0 +1,11 @@
+# Development-only tooling
+tools/quality/node_modules/
+tools/quality/browser-artifacts/
+tools/quality/.playwright/
+tools/quality/.playwright-cli/
+.playwright/
+.playwright-cli/
+.taste-skill/
+.impeccable/
+# Locally installed/reviewed upstream guidance; project wrapper remains tracked.
+.agents/skills/web-design-guidelines/
